@@ -1,0 +1,75 @@
+cat > .gitignore <<'EOF'
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Qt Creator
+.qtcreator/
+*.user
+*.user.*
+*.pro.user*
+*.qmlc
+*.jsc
+.qmlls.ini
+
+# C++ / CMake / Ninja
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CMakeUserPresets.json
+.ninja_deps
+.ninja_log
+build.ninja
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.app/
+*.dSYM/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Test and coverage reports
+coverage/
+test-results/
+
+
