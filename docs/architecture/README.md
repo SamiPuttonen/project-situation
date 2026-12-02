@@ -16,8 +16,8 @@ The model describes the target architecture of Project SITUATION. It does not im
 
 | Level | View | Status |
 |---|---|---|
-| C1 | System Context | Draft |
-| C2 | Container | Planned |
+| C1 | System Context | Rendered |
+| C2 | Container | Draft |
 | C3 | Component | Planned |
 | C4 | Code | Planned, where applicable |
 
