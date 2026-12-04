@@ -17,7 +17,7 @@ ADRs capture the context, considered alternatives, rationale, and consequences o
 | ADR-0005 | Separate API and Telemetry Processing Services | Planned |
 | ADR-0006 | Define Database Ownership and Access Boundaries | Planned |
 | ADR-0007 | Adopt At-Least-Once Delivery and Idempotent Processing | Planned |
-| ADR-0008 | Adopt Docker Compose for Local Infrastructure | Planned |
+| [ADR-0008](008-docker-compose.md) | Adopt Docker Compose for Local Infrastructure | Accepted |
 | ADR-0009 | Use REST and WebSocket for Client Communication | Planned |
 | ADR-0010 | Adopt C4 and Structurizr DSL for Architecture Documentation | Planned |
 | ADR-0011 | Ensure Offline-Capable Map Visualization | Planned |
