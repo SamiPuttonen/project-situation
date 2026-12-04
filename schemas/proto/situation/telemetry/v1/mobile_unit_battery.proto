@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package situation.telemetry.v1;
+
+import "situation/common/v1/event_metadata.proto";
+
+option java_package = "com.situation.contracts.telemetry.v1";
+option java_multiple_files = true;
+option java_outer_classname = "MobileUnitBatteryProto";
+
+// Battery observation reported by a mobile unit.
+message MobileUnitBatteryEvent {
+
+  situation.common.v1.EventMetadata metadata = 1;
+
+  string mobile_unit_id = 2;
+
+  // Battery charge level from 0.0 to 100.0 percent.
+  optional double battery_level_percent = 3;
+
+  // Indicates whether the battery is currently charging.
+  optional bool charging = 4;
+}

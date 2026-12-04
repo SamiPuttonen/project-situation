@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package situation.telemetry.v1;
+
+import "situation/common/v1/event_metadata.proto";
+
+option java_package = "com.situation.contracts.telemetry.v1";
+option java_multiple_files = true;
+option java_outer_classname = "MobileUnitStatusProto";
+
+// Operational status reported by a mobile unit.
+enum MobileUnitStatus {
+  MOBILE_UNIT_STATUS_UNSPECIFIED = 0;
+  MOBILE_UNIT_STATUS_ACTIVE = 1;
+  MOBILE_UNIT_STATUS_INACTIVE = 2;
+  MOBILE_UNIT_STATUS_MAINTENANCE = 3;
+  MOBILE_UNIT_STATUS_ERROR = 4;
+}
+
+// Operational status observation from a mobile unit.
+message MobileUnitStatusEvent {
+
+  situation.common.v1.EventMetadata metadata = 1;
+
+  string mobile_unit_id = 2;
+
+  MobileUnitStatus status = 3;
+
+  // Optional human-readable status information.
+  optional string description = 4;
+}
