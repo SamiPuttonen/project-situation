@@ -23,9 +23,33 @@ using synthetic and simulated data.
 - Automated testing and continuous integration
 
 ## Current Status
-
 Version: 0.3.0
 Phase: Early development
+
+### Mobile Unit Simulator
+
+**Status: Implemented and verified**
+
+The Java-based Mobile Unit Simulator generates synthetic mobile unit position telemetry and publishes Protocol Buffers events to NATS JetStream.
+
+Implemented capabilities include:
+
+- Configurable and deterministic geographic simulation.
+- Continuous and finite execution.
+- Shared Protocol Buffers event contracts.
+- JetStream publish acknowledgements.
+- Broker-side duplicate detection.
+- Graceful shutdown.
+- 47 automated unit tests.
+- One automated JetStream integration test.
+
+The simulator provides the first operational telemetry producer for the distributed Project SITUATION architecture.
+
+See:
+
+- [Mobile Unit Simulator](simulators/mobile-unit-simulator/README.md)
+- [Simulator Verification Report](docs/verification/mobile-unit-simulator-verification.md)
+
 
 ### Implemented Features
 

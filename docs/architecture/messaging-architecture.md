@@ -186,3 +186,39 @@ Temporary JSON smoke-test payloads are not part of the application event contrac
 - Transport encryption.
 - High availability and disaster recovery.
 - Event replay and processed event identifier retention.
+
+## Producer Implementation Status
+
+The initial Mobile Unit Simulator has been implemented using Java 21, the NATS Java Client and shared Protocol Buffers event contracts.
+
+The simulator publishes binary position observations to:
+
+```text
+situation.telemetry.mobileunit.position.v1
+```
+
+Each publication includes:
+
+- A globally unique event identifier.
+- Event type and schema version.
+- Observation timestamp.
+- Source identifier.
+- Mobile unit identifier.
+- Geographic coordinates.
+- Content-Type header.
+- Nats-Msg-Id header derived from the event identifier.
+
+Successful publication is confirmed through a synchronous JetStream publish acknowledgement.
+
+Broker-side duplicate detection has been verified through an automated integration test that publishes the same event twice and confirms that only one message is persisted.
+
+The producer currently uses a fail-fast strategy when publication fails. Automatic retries and durable local buffering are planned improvements.
+
+The current implementation does not guarantee delivery of observations that fail before receiving a publish acknowledgement.
+
+Consumer-side idempotency and transactional processing remain separate architectural responsibilities.
+
+### Verification References
+
+- [Mobile Unit Simulator](../../simulators/mobile-unit-simulator/README.md)
+- [Simulator Verification Report](../verification/mobile-unit-simulator-verification.md)
