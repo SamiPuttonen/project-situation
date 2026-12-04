@@ -17,7 +17,7 @@ The model describes the target architecture of Project SITUATION. It does not im
 | Level | View | Status |
 |---|---|---|
 | C1 | System Context | Rendered |
-| C2 | Container | Draft |
+| C2 | Container | Rendered |
 | C3 | Component | Planned |
 | C4 | Code | Planned, where applicable |
 
@@ -53,4 +53,13 @@ Changes to the architecture model shall be reviewed through the project's versio
 
 - C4 Model: https://c4model.com/
 - Structurizr DSL: https://docs.structurizr.com/dsl
+
+## Messaging Architecture
+
+The messaging architecture defines the event communication
+principles, subject naming conventions, JetStream streams,
+durable consumers and event delivery semantics.
+
+- [Messaging Architecture](messaging-architecture.md)
+- [Messaging Infrastructure Verification Report](../verification/messaging-infrastructure-verification.md)
 

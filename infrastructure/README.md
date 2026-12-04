@@ -27,6 +27,69 @@ infrastructure/
     └── nats-server.conf
 ```
 
+## JetStream Resource Provisioning
+
+### Prerequisites
+
+- Docker with Docker Compose
+- NATS CLI
+- Bash
+- curl
+
+### Start Infrastructure
+
+Run from the repository root:
+
+```bash
+docker compose -f infrastructure/docker-compose.yml up -d
+```
+
+### Bootstrap Messaging Resources
+
+```bash
+./infrastructure/nats/scripts/bootstrap.sh
+```
+
+The bootstrap script provisions the following resources if they do not already exist:
+
+- TELEMETRY stream
+- TELEMETRY_PROCESSOR durable pull consumer
+
+Existing resources and stored messages are preserved during normal repeated execution.
+
+The script does not automatically reconcile configuration differences.
+
+### Configuration Files
+
+| File | Purpose |
+|---|---|
+| nats/nats-server.conf | NATS server configuration |
+| nats/streams/telemetry.json | TELEMETRY stream configuration |
+| nats/consumers/telemetry-processor.json | Durable consumer configuration |
+| nats/scripts/bootstrap.sh | Messaging resource provisioning |
+
+### Environment Variables
+
+| Variable | Default |
+|---|---|
+| NATS_URL | nats://127.0.0.1:4222 |
+| NATS_MONITOR_URL | http://127.0.0.1:8222 |
+
+### Verify Messaging Resources
+
+```bash
+nats --server nats://127.0.0.1:4222 stream info TELEMETRY
+
+nats --server nats://127.0.0.1:4222 \
+  consumer info TELEMETRY TELEMETRY_PROCESSOR
+```
+
+### Related Documentation
+- [Messaging Architecture](../docs/architecture/messaging-architecture.md)
+- [Messaging Infrastructure Verification Report](../docs/verification/messaging-infrastructure-verification.md)
+- [ADR-0007: At-Least-Once Delivery and Idempotent Processing](../docs/adr/0007-at-least-once-delivery.md)
+
+
 ## Starting the Infrastructure
 
 Execute the following command from the project root:
