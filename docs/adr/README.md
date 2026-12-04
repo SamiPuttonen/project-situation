@@ -11,7 +11,7 @@ ADRs capture the context, considered alternatives, rationale, and consequences o
 | ID | Decision | Status |
 |---|---|---|
 | [ADR-0001](0001-monorepo.md) | Adopt a Monorepo Structure | Accepted |
-| ADR-0002 | Adopt NATS JetStream for Event Messaging | Planned |
+| [ADR-0002](002-nats-jetstream.md) | Adopt NATS JetStream for Event Messaging | Accepted |
 | ADR-0003 | Use Protocol Buffers for Event Serialization | Planned |
 | ADR-0004 | Use Qt Quick and QML for the Operator Client | Planned |
 | ADR-0005 | Separate API and Telemetry Processing Services | Planned |
