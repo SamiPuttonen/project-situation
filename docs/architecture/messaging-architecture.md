@@ -71,7 +71,11 @@ Additional domains shall be introduced when justified by functional requirements
 | situation.alert.connectivity.raised.v1 | Connectivity alert |
 | situation.alert.incident.acknowledged.v1 | Alert acknowledgement |
 
-The catalogue represents the initial target architecture. Individual event contracts shall be finalized during schema design.
+The catalogue represents the initial target architecture.
+
+Protocol Buffers contracts have been implemented for the five telemetry event types. Mobile unit position events are currently supported by both the producer and consumer implementations.
+
+The state and alert event domains remain part of the planned architecture.
 
 ## 7. JetStream Streams
 
@@ -94,8 +98,8 @@ Status: Provisioned and manually verified.
 
 | Stream | Subject filter | Status |
 |---|---|---|
-| STATE | situation.state.> | Planned |
-| ALERTS | situation.alert.> | Planned |
+| STATE | situation.state.> |  Provisioned and verified through manual and automated integration testing. |
+| ALERTS | situation.alert.> |  Provisioned and verified through manual and automated integration testing. |
 
 Retention and delivery requirements for planned streams shall be defined separately.
 
@@ -137,7 +141,13 @@ Event contracts shall define:
 
 Correlation identifiers and additional metadata shall be introduced where required.
 
-The exact schema structure shall be defined during Protocol Buffers schema design.
+The initial Protocol Buffers event contracts have been implemented under `schemas/proto/situation/`.
+
+The shared event metadata includes an optional correlation identifier.
+
+The implemented contracts provide the foundation for versioned telemetry communication between independently deployable producers and consumers.
+
+See the [Shared Event Contracts](../../schemas/) for the current schema definitions.
 
 ## 10. Event Versioning
 Backward-compatible schema changes should retain the existing subject major version.
@@ -222,3 +232,118 @@ Consumer-side idempotency and transactional processing remain separate architect
 
 - [Mobile Unit Simulator](../../simulators/mobile-unit-simulator/README.md)
 - [Simulator Verification Report](../verification/mobile-unit-simulator-verification.md)
+
+## Consumer Implementation Status
+
+The initial Telemetry Processing Service has been implemented using Java 21, Spring Boot, the NATS Java Client and shared Protocol Buffers event contracts.
+
+The service binds to the existing `TELEMETRY_PROCESSOR` durable pull consumer on the `TELEMETRY` stream.
+
+The current implementation supports the following subject:
+
+```text
+situation.telemetry.mobileunit.position.v1
+```
+
+### Processing Responsibilities
+
+The consumer implementation separates the following responsibilities:
+
+- JetStream message retrieval.
+- Protocol Buffers event deserialization.
+- Event metadata and telemetry validation.
+- Telemetry processing.
+- Message acknowledgment and failure handling.
+- Consumer worker lifecycle management.
+- Runtime statistics.
+- Application health and readiness monitoring.
+
+The current processing implementation logs validated telemetry events without modifying persistent application state.
+
+### Message Settlement
+
+| Processing outcome | JetStream action |
+|---|---|
+| Successful processing | ACK |
+| Malformed event payload | TERM |
+| Invalid event metadata or telemetry data | TERM |
+| Unsupported event subject | TERM |
+| Processing failure | Delayed NAK |
+
+Successful processing is followed by explicit message acknowledgment.
+
+Processing failures request redelivery using a five-second delay.
+
+Invalid and unsupported messages are terminated for the relevant durable consumer. The original messages remain subject to the configured stream retention policy.
+
+The current implementation does not automatically transfer permanently failed events to a quarantine or dead-letter stream.
+
+Message settlement failures are not treated as successful processing confirmations. Local acknowledgment invocation does not independently guarantee broker-confirmed acknowledgment.
+
+### Consumer Lifecycle
+
+The consumer worker uses bounded pull batches and configurable fetch timeouts.
+
+Automatic worker startup is disabled by default and can be enabled through application configuration.
+
+The application supports graceful consumer shutdown and automatic NATS reconnection following interruption of an established connection.
+
+Initial NATS connection establishment follows a fail-fast strategy.
+
+### Resilience and Operational Behavior
+
+The following messaging scenarios have been verified:
+
+- Successful message processing and acknowledgment.
+- Invalid message termination.
+- Transient processing failure and delayed redelivery.
+- Unacknowledged message redelivery.
+- Maximum delivery attempts.
+- Durable consumer restart and recovery.
+- Controlled broker interruption.
+- Automatic reconnection and subscription recovery.
+- Application liveness and readiness behavior.
+- Graceful application shutdown.
+
+During controlled broker interruption, the application process and consumer worker remained running.
+
+Application readiness correctly reported the unavailable broker dependency while application liveness remained healthy.
+
+Telemetry consumption resumed automatically after broker recovery.
+
+### Delivery Guarantees and Limitations
+
+The current implementation follows the at-least-once delivery principles defined in ADR-0007.
+
+Persistent event deduplication and transactional idempotency are not yet implemented.
+
+Broker-side duplicate detection does not replace consumer-side idempotency.
+
+Exactly-once processing is not guaranteed.
+
+The current consumer uses a broad telemetry subject filter but supports only mobile unit position events. Additional telemetry subjects require corresponding processing implementations.
+
+Controlled broker interruption was verified after the initial event batch had been acknowledged. Recovery from interruption during in-flight processing remains outside the verified scope.
+
+### Verification Baseline
+
+Verification date: December 6, 2026.
+
+| Metric | Result |
+|---|---:|
+| Unit tests passed | 249 |
+| Integration tests passed | 24 |
+| Instruction coverage | 93.60% |
+| Line coverage | 92.15% |
+| Branch coverage | 97.66% |
+
+All mandatory code coverage quality gates passed.
+
+The reported coverage represents unit test execution.
+
+### Verification References
+
+- [Telemetry Processing Service](../../services/telemetry-processing-service/README.md)
+- [Unit Test Verification](../verification/telemetry-processing-unit-test-verification.md)
+- [Integration Test Verification](../verification/telemetry-processing-integration-test-verification.md)
+- [Broker Interruption Verification](../verification/telemetry-processing-broker-interruption-verification.md)
