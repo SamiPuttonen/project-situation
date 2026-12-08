@@ -152,9 +152,9 @@ Protocol Buffers supports the incremental development and independent deployment
 - Test serialization and deserialization across supported versions.
 
 ## Related Architecture Decisions
-- ADR-0001 – Adopt a Monorepo Structure.
-- ADR-0002 – Adopt NATS JetStream for Event Messaging.
-- ADR-0007 – Adopt At-Least-Once Delivery and Idempotent Processing (planned).
+- [ADR-0001 – Adopt a Monorepo Structure](0001-monorepo.md)
+- [ADR-0002 – Adopt NATS JetStream for Event Messaging](0002-nats-jetstream.md)
+- [ADR-0007 – Adopt At-Least-Once Delivery and Idempotent Processing](0007-at-least-once-delivery.md)
 - ADR-0009 – Use REST and WebSocket for Client Communication (planned).
 
 ## Related Documentation

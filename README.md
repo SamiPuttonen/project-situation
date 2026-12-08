@@ -26,7 +26,10 @@ The project explores modern software architecture through practical implementati
 | Latest tagged version | v0.3.0 |
 | Development phase | Sprint 2 — Event Messaging Foundation |
 | Architecture foundation | Completed |
-| Event messaging foundation | In progress |
+| Event messaging foundation | Implemented and verified |
+| Sprint 2 technical acceptance | Accepted — 2026-12-08 |
+| Target release | v0.4.0 — pending merge and release |
+| Next proposed sprint | Operational State and Persistence Foundation |
 | Development approach | Incremental and architecture-driven |
 
 ## System Overview
@@ -118,6 +121,10 @@ Implemented capabilities include:
 - Generated Java event classes.
 - 14 automated unit tests.
 
+The shared event contracts cover five telemetry event types.
+The current distributed telemetry pipeline implements mobile
+unit position telemetry only.
+
 ### Mobile Unit Simulator
 
 **Status: Implemented and verified**
@@ -180,7 +187,7 @@ See:
 
 ### Java Module Regression Baseline
 
-Verification date: December 6, 2026.
+Final regression verification date: December 8, 2026.
 
 | Component | Unit tests | Integration tests | Total |
 |---|---:|---:|---:|
@@ -189,7 +196,17 @@ Verification date: December 6, 2026.
 | Telemetry Processing Service | 249 | 24 | 273 |
 | **Total** | **310** | **25** | **335** |
 
-All 335 planned automated tests passed.
+All 335 distinct automated tests passed across four
+successful Maven builds, with no failures or errors.
+
+The simulator integration test was intentionally skipped during
+the default simulator build and successfully executed separately.
+
+All three isolated messaging environments were verified.
+The observed development environment state remained unchanged,
+and the isolated test containers were stopped successfully.
+
+See the [Sprint 2 Final Regression Verification](docs/verification/sprint-02-final-regression-verification.md).
 
 ### Telemetry Processing Service Code Coverage
 
@@ -205,7 +222,8 @@ The reported coverage represents unit test execution.
 
 ### Resilience Verification
 
-The telemetry processing pipeline has been verified against controlled broker interruption.
+The telemetry processing pipeline was verified against
+controlled broker interruption on December 6, 2026.
 
 Verified behavior includes:
 
@@ -217,7 +235,15 @@ Verified behavior includes:
 - Successful processing and acknowledgment of 100 telemetry events across the interruption and recovery scenario.
 - Graceful application shutdown.
 
-These results establish a functional messaging foundation. They do not constitute production high-availability certification or exactly-once processing guarantees.
+The broker interruption was initiated after the initial
+event batch had been acknowledged.
+
+Recovery during in-flight transactional processing remains
+unverified.
+
+These results establish a functional messaging foundation.
+They do not constitute production high-availability
+certification or exactly-once processing guarantees.
 
 ## Technology Stack
 
@@ -259,6 +285,7 @@ project-situation/
 │   ├── requirements/
 │   ├── adr/
 │   ├── diagrams/
+│   ├── planning/
 │   └── verification/
 └── README.md
 ```
@@ -361,6 +388,9 @@ The documentation includes:
 - System context and container architecture.
 - Architecture Decision Records.
 - Messaging architecture.
+- Requirements traceability.
+- Sprint completion reports.
+- Development backlog.
 - Verification evidence.
 
 Documentation directories:
@@ -369,8 +399,47 @@ Documentation directories:
 - [Requirements](docs/requirements/)
 - [Architecture Decision Records](docs/adr/)
 - [Verification Reports](docs/verification/)
+- [Planning](docs/planning/)
+
+### Sprint 2 Acceptance Documentation
+
+Sprint 2 was technically accepted on December 8, 2026.
+
+- [Sprint 2 Completion Report](docs/planning/sprint-02-completion-report.md)
+- [Final Regression Verification](docs/verification/sprint-02-final-regression-verification.md)
+- [Requirements Traceability Matrix](docs/requirements/requirements-traceability-matrix.md)
+- [Development Backlog](docs/planning/development-backlog.md)
+
+The requirements traceability matrix covers 30 system-level
+requirements. The development backlog contains 48 identified
+development and verification activities.
+
+Technical acceptance applies to the implemented event messaging
+foundation, not the complete system or MVP.
 
 ## Planned Development
+
+### Proposed Sprint 3 — Operational State and Persistence Foundation
+
+The proposed next sprint extends the verified event messaging
+pipeline with persistent operational state.
+
+Potential development objectives include:
+
+- PostgreSQL and PostGIS infrastructure.
+- Database ownership and access boundaries.
+- Operational state data model.
+- Transactional event processing.
+- Persistent event identifier tracking.
+- Transactional idempotency.
+- Mobile unit state persistence.
+- Event ordering and stale telemetry protection.
+- Database integration and failure recovery verification.
+
+The final Sprint 3 scope and acceptance criteria will be
+established before implementation.
+
+### Longer-Term Development
 
 Future development areas include:
 
@@ -393,11 +462,17 @@ Future development areas include:
 
 - The Qt Operator Client currently uses local simulation.
 - The distributed telemetry pipeline is not yet connected to the desktop client.
-- Persistent telemetry storage is not implemented.
+- Persistent JetStream event storage is implemented with bounded retention.
+- Database-backed telemetry history and persistent operational state are not implemented.
+- The current telemetry processor validates and logs accepted position events.
+- Only mobile unit position telemetry is implemented throughout the distributed pipeline.
 - Persistent event deduplication and transactional idempotency are not implemented.
 - Exactly-once processing is not guaranteed.
 - Automatic dead-letter queue processing is not implemented.
 - Messaging infrastructure currently uses local single-node NATS environments.
+- Recovery during in-flight transactional processing has not been verified.
+- System-level throughput and latency requirements have not been verified.
+- Production authentication, authorization and TLS are not implemented.
 - Production-scale performance and high availability have not been verified.
 - Map tile provider configuration requires further work.
 - Offline map support is not implemented.

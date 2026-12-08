@@ -63,3 +63,38 @@ durable consumers and event delivery semantics.
 - [Messaging Architecture](messaging-architecture.md)
 - [Messaging Infrastructure Verification Report](../verification/messaging-infrastructure-verification.md)
 
+## Current Implementation Status
+
+The C4 model describes the target MVP architecture.
+
+At the Sprint 2 acceptance review, the implementation status
+of the architectural elements is as follows:
+
+| Architectural element | Implementation status |
+|---|---|
+| Operator Client | Local Qt prototype |
+| Situation API Service | Planned |
+| Telemetry Processing Service | Messaging foundation implemented |
+| Event Broker | Implemented and verified |
+| Operational Database | Planned |
+| Mobile Unit Simulator | Position telemetry implemented and verified |
+| Sensor Simulator | Planned |
+
+The implemented distributed telemetry pipeline consists of
+the Mobile Unit Simulator, NATS JetStream and the Telemetry
+Processing Service.
+
+The current Telemetry Processing Service validates and processes
+mobile unit position events using logging-based processing.
+
+Persistent operational state, transactional idempotency,
+alert generation and processed event publication remain planned.
+
+The Operator Client currently operates independently using
+local simulation data.
+
+Local administrative health endpoints use HTTP.
+HTTPS and WSS remain target architecture protocols.
+
+The current implementation is a development foundation
+and does not represent the complete integrated MVP.

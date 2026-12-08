@@ -173,10 +173,10 @@ NATS JetStream enables incremental implementation while preserving the option to
 - Define authentication, authorization, and encrypted communication before production deployment.
 
 ## Related Architecture Decisions
-- ADR-0001 – Adopt a Monorepo Structure.
-- ADR-0003 – Use Protocol Buffers for Event Serialization (planned).
-- ADR-0007 – Adopt At-Least-Once Delivery and Idempotent Processing (planned).
-- ADR-0008 – Adopt Docker Compose for Local Infrastructure (planned).
+- [ADR-0001 – Adopt a Monorepo Structure](0001-monorepo.md)
+- [ADR-0003 – Use Protocol Buffers for Event Serialization](0003-protocol-buffers.md)
+- [ADR-0007 – Adopt At-Least-Once Delivery and Idempotent Processing](0007-at-least-once-delivery.md)
+- [ADR-0008 – Adopt Docker Compose for Local Infrastructure](0008-docker-compose.md)
 
 ## Related Documentation
 - [Software Architecture](../architecture/README.md)

@@ -80,8 +80,8 @@ The state and alert event domains remain part of the planned architecture.
 ## 7. JetStream Streams
 
 ### TELEMETRY
+Status: Provisioned and verified through manual and automated integration testing.
 
-Status: Provisioned and manually verified.
 | Parameter | Value |
 |---|---|
 | Stream name | TELEMETRY |
@@ -98,8 +98,8 @@ Status: Provisioned and manually verified.
 
 | Stream | Subject filter | Status |
 |---|---|---|
-| STATE | situation.state.> |  Provisioned and verified through manual and automated integration testing. |
-| ALERTS | situation.alert.> |  Provisioned and verified through manual and automated integration testing. |
+| STATE | situation.state.> |  Planned. |
+| ALERTS | situation.alert.> |  Planned. |
 
 Retention and delivery requirements for planned streams shall be defined separately.
 
@@ -109,7 +109,7 @@ Stream subject filters shall not overlap unintentionally.
 
 ### TELEMETRY_PROCESSOR
 
-Status: Provisioned and manually verified.
+Status: Provisioned and verified through manual and automated integration testing.
 | Parameter | Value |
 |---|---|
 | Stream | TELEMETRY |

@@ -7,7 +7,7 @@
 | Project | Project SITUATION |
 | Component | Mobile Unit Simulator |
 | Version | 0.1.0-SNAPSHOT |
-| Sprint | Sprint 2 – Event Messaging Infrastructure |
+| Sprint | Sprint 2 — Event Messaging Foundation |
 | Verification date | 2026-12-04 |
 | Status | Passed within verified scope |
 

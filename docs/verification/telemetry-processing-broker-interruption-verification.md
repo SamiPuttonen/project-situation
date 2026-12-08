@@ -584,13 +584,16 @@ The current telemetry event processor performs logging-based processing. Persist
 
 ## 17. Follow-Up Activities
 
-The verification evidence can be reused for the following integration testing activity:
+Activity 222.12 — Active Worker Health and Readiness Verification
+was completed using the verification evidence collected during
+this activity.
 
-222.12 — Active Worker Health and Readiness Verification.
+The acceptance criteria and verification results are documented
+in Section 19.
 
-The health indicator observations should be mapped against the acceptance criteria of that activity before determining whether additional execution is required.
-
-Future resilience verification should address in-flight message processing, persistent idempotency, and infrastructure failure scenarios as the architecture evolves.
+Future resilience verification should address in-flight message
+processing, persistent idempotency, and infrastructure failure
+scenarios as the architecture evolves.
 
 ## 18. Conclusion
 

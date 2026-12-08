@@ -6,7 +6,7 @@
 |---|---|
 | Project | Project SITUATION |
 | Component | Telemetry Processing Service |
-| Sprint | Sprint 2 – Event Messaging Infrastructure |
+| Sprint | Sprint 2 — Event Messaging Foundation |
 | Verification activity | Unit Test Coverage Review |
 | Verification date | 2026-12-05 |
 | Status | Completed |
