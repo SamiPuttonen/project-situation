@@ -618,6 +618,21 @@ The automated Java module regression verification performed on December 6, 2026 
 
 All 335 planned automated tests passed.
 
+The above results represent the original project-wide
+regression baseline.
+
+Following the Sprint 2 AI-assisted code review, six
+additional Mobile Unit Simulator regression tests were
+introduced.
+
+The subsequent Java module regression successfully
+verified all 341 automated tests.
+
+The Telemetry Processing Service test inventory and
+all code coverage measurements remained unchanged.
+
+See the [Sprint 2 Code Review Verification](../../docs/verification/sprint-02-code-review-verification.md).
+
 All mandatory Telemetry Processing Service coverage quality gates were satisfied.
 
 The Qt Operator Client is not included in this regression baseline.

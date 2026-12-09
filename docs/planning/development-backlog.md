@@ -5,11 +5,12 @@
 | Attribute | Value |
 |---|---|
 | Project | Project SITUATION |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Created | 2026-12-08 |
+| Last updated | 2026-12-08 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
-| Total backlog items | 48 |
+| Total backlog items | 52 |
 
 ## 2. Purpose
 
@@ -18,6 +19,13 @@ This document maintains the technical debt, architectural development, functiona
 The initial backlog was established during the Sprint 2 final acceptance review.
 
 Backlog items represent identified development needs and known implementation limitations. They do not automatically constitute defects or release blockers.
+
+The backlog was extended following the Sprint 2 AI-assisted
+code review and post-review regression verification.
+
+The additional items address source code formatting,
+simulation numerical precision, aggregate simulation
+workload and extended movement verification.
 
 ## 3. Backlog Management
 
@@ -48,10 +56,27 @@ Individual backlog items may subsequently be transferred to GitHub Issues while 
 | TD-008 | Define stream capacity and retention based on measured workloads | High |
 | TD-009 | Define component and project release versioning conventions | Medium |
 | TD-010 | Resolve Qt map tile provider watermark issue | Low |
+| TD-011 | Establish IDE-independent source code formatting | Medium |
+| TD-012 | Improve numerical robustness of small-area simulation movement | Low |
 
 Expected failure logging improvements shall preserve meaningful production diagnostics and unexpected test failure information.
 
 Stream capacity and retention shall be evaluated against measured event sizes, throughput and supported replay requirements.
+
+Source code formatting shall be standardized independently of individual development environments and IDE configurations.
+
+Potential tooling includes:
+
+- Spotless Maven Plugin for Java source code.
+- ClangFormat for C++ source code.
+- qmlformat for QML source code.
+- EditorConfig for shared editor configuration.
+
+Formatting rules and tool versions shall be documented and evaluated for integration into the future continuous integration pipeline.
+
+Numerical robustness improvements shall evaluate floating-point precision limitations, extremely small simulation radii and geographic coordinate calculations.
+
+The objective is to establish predictable simulation behavior within a documented and supported numerical operating range.
 
 ## 5. Architecture Development
 
@@ -111,22 +136,61 @@ Functional development priorities shall be determined during sprint planning bas
 | VER-010 | Complete integrated system end-to-end testing | NFR-012 |
 | VER-011 | Security verification | NFR-008 |
 | VER-012 | Resource efficiency and platform portability | NFR-014, NFR-016 |
+| VER-013 | Aggregate simulation workload and worst-case performance benchmarking | NFR-014 |
+| VER-014 | Extended simulation movement and geographic boundary verification | FR-011, NFR-012 |
 
 Quantitative acceptance criteria shall remain aligned with the non-functional requirements baseline.
 
 Verification activities shall document their environment, workload, acceptance criteria, observed results and limitations.
 
+Aggregate simulation workload verification shall evaluate:
+
+- Simulation tick execution time.
+- CPU and memory consumption.
+- Increasing mobile unit counts.
+- Increasing movement substep counts.
+- Combined high-unit-count and high-substep workloads.
+- Workload rejection behavior.
+- Potential aggregate workload protection mechanisms.
+
+The current limit of 1,000 substeps per mobile unit per simulation tick does not establish an aggregate simulation workload limit.
+
+Extended simulation movement verification shall evaluate:
+
+- Multiple deterministic random seeds.
+- Different simulation radii.
+- Different movement speeds and update intervals.
+- Long-running multi-substep simulations.
+- Geographic boundary preservation.
+- Geographic coordinate edge cases.
+- Repetitive movement patterns.
+- Numerical precision limitations.
+
+The simulation algorithm is intended for synthetic telemetry generation rather than physically accurate mobility modeling.
+
+Verification shall establish documented operating limits without assuming that every pair of consecutive position observations must exhibit nonzero displacement.
+
 ## 8. Backlog Summary
 
 | Category | Items |
 |---|---:|
-| Technical debt | 10 |
+| Technical debt | 12 |
 | Architecture development | 13 |
 | Functional development | 13 |
-| Future verification | 12 |
-| **Total** | **48** |
+| Future verification | 14 |
+| **Total** | **52** |
 
-The initial backlog does not contain identified blockers for Sprint 2 acceptance within its documented messaging foundation scope.
+The initial backlog contained 48 identified development
+and verification activities.
+
+Four additional items were introduced following the
+Sprint 2 AI-assisted code review.
+
+The current backlog contains 52 open items.
+
+None of the identified backlog items constitutes a known
+release blocker within the verified Sprint 2 Event
+Messaging Foundation scope.
 
 ## 9. Preliminary Development Roadmap
 
@@ -179,6 +243,8 @@ The roadmap represents a preliminary architectural development sequence rather t
 - [Messaging Architecture](../architecture/messaging-architecture.md)
 - [Architecture Decision Records](../adr/README.md)
 - [ADR-0007 — At-Least-Once Delivery and Idempotent Processing](../adr/0007-at-least-once-delivery.md)
+- [Sprint 2 Completion Report](sprint-02-completion-report.md)
+- [Sprint 2 Code Review Verification](../verification/sprint-02-code-review-verification.md)
 
 ## 11. Maintenance
 

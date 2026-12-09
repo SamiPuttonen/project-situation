@@ -69,7 +69,7 @@ A partially implemented requirement shall not be classified as fully verified so
 | NFR-009 | On-Premises Deployment | Partial | Local Docker Compose infrastructure and native application execution | Complete integrated deployment and offline operation verification |
 | NFR-010 | Interoperability | Partial | Versioned Protobuf event contracts and shared Java artifacts | Cross-language and cross-version compatibility, REST and WebSocket contracts |
 | NFR-011 | Maintainability | Partial | Modular implementation, ADRs, C4 documentation and verification documentation | Continued architecture maintenance, automated CI and integrated system evolution |
-| NFR-012 | Testability | Partial | 335 successful automated tests and enforced service-level coverage quality gates | Automated CI, integrated system tests and quantitative performance verification |
+| NFR-012 | Testability | Partial | 341 successful automated tests and enforced service-level coverage quality gates | Automated CI, integrated system tests and quantitative performance verification |
 | NFR-013 | Observability | Partial | Application logging, processing statistics, Actuator health and broker monitoring | Integrated structured logging, correlation and processing latency metrics |
 | NFR-014 | Resource Efficiency | Partial | Lightweight local messaging infrastructure demonstrated on an 8 GB development workstation | Resource measurements under the defined reference workload |
 | NFR-015 | Usability | Partial | Interactive local Qt operator client prototype | Integrated operator workflows and usability verification |
@@ -103,6 +103,24 @@ Final automated regression completed on 2026-12-08.
 All four Maven builds completed successfully.
 
 All 335 distinct automated tests passed across the final regression executions. The simulator integration test was intentionally skipped during its default build and successfully executed separately.
+
+The original Sprint 2 acceptance regression established
+a baseline of 335 successful automated tests.
+
+Following the AI-assisted code review, six additional
+simulation engine regression tests were introduced.
+
+The subsequent regression verification successfully
+executed all 341 automated tests, comprising 316 unit
+tests and 25 integration tests.
+
+All enforced service-level coverage quality gates
+remained satisfied.
+
+See the [Sprint 2 Code Review Verification](../verification/sprint-02-code-review-verification.md).
+
+The additional verification does not change the
+system-level requirement implementation statuses.
 
 ### 7.1. Telemetry Processing Service Coverage
 

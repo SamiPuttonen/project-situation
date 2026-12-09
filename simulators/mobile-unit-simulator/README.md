@@ -15,6 +15,8 @@ Implemented and verified:
 - Configurable mobile unit simulation.
 - Deterministic movement using a configurable random seed.
 - Geographic simulation boundaries.
+- Adaptive substep movement for small simulation areas.
+- Bounded simulation workload with pre-update validation.
 - Immutable mobile unit domain model.
 - Protocol Buffers event generation.
 - Unique event identifiers and observation timestamps.
@@ -124,6 +126,41 @@ The default simulation area is located in Jyväskylä, Finland.
 
 All generated observations are synthetic.
 
+## Simulation Movement and Boundary Handling
+
+The simulation engine generates deterministic geographic movement using a configurable random seed, initial unit speeds and heading adjustments.
+
+To prevent oversized movement steps from causing stationary mobile units in small simulation areas, movement is divided into smaller substeps when necessary.
+
+### Adaptive Movement Substeps
+
+- The maximum substep distance is 50% of the configured simulation radius.
+- The required number of substeps is calculated individually for each mobile unit.
+- Movement remains within the configured geographic simulation boundary.
+- Boundary crossings trigger a redirection toward the simulation center.
+- Multi-substep movement applies an additional 30-degree heading offset during boundary redirection to reduce repetitive movement patterns.
+- Normal single-step movement retains its original behavior.
+
+### Simulation Workload Protection
+
+The maximum number of movement substeps is limited to 1,000 per mobile unit per simulation tick.
+
+The required workload is validated for all mobile units before simulation state is modified or random values are consumed.
+
+If the required substep count exceeds the supported limit, the simulation engine rejects the tick with an `IllegalArgumentException`.
+
+This prevents excessive individual movement workloads and preserves simulation state and deterministic behavior when a tick is rejected by workload validation.
+
+The limit applies to individual mobile units rather than the aggregate workload of the entire simulation.
+
+### Movement Guarantees and Limitations
+
+The movement algorithm is intended for synthetic telemetry generation rather than physically accurate mobility modeling.
+
+The boundary redirection strategy is heuristic and does not guarantee nonzero displacement between every pair of consecutive observations.
+
+The original small-area movement defect and the corrected behavior are covered by deterministic regression tests.
+
 ## Running the Simulator
 
 ### Continuous Execution
@@ -184,23 +221,66 @@ RUN_NATS_INTEGRATION_TESTS=false \
 mvn -f simulators/mobile-unit-simulator/pom.xml clean test
 ```
 
-The unit test suite contains 47 tests covering configuration, domain validation, simulation behavior, event creation and runtime lifecycle management.
+The unit test suite contains 53 tests covering configuration, domain validation, simulation behavior, event creation and runtime lifecycle management.
 
-The integration test is intentionally skipped during ordinary unit test execution.
+### Unit Test Inventory
+
+| Test Class | Tests |
+|---|---:|
+| SimulatorConfigTest | 10 |
+| MobileUnitTest | 8 |
+| SimulationEngineTest | 19 |
+| TelemetryEventFactoryTest | 9 |
+| SimulatorRuntimeTest | 7 |
+| **Total** | **53** |
+
+Six additional simulation engine tests were introduced following the Sprint 2 AI-assisted code review.
+
+These tests verify:
+
+- Movement within a small simulation area.
+- Geographic boundary preservation across multiple ticks.
+- Deterministic substep movement.
+- Sustained movement and preservation of unit identifiers and speeds.
+- Stationary behavior of zero-speed mobile units.
+- Rejection of excessive substep workloads without modifying simulation state or deterministic randomization.
+
+All 53 unit tests passed during the post-code-review regression verification on 2026-12-08.
+
+The integration test is intentionally skipped during ordinary unit test execution and must be enabled separately.
 
 ### Integration Test
 
-Start an isolated NATS server:
+The integration test uses an isolated NATS JetStream environment to avoid modifying the primary development environment.
+
+| Property | Value |
+|---|---|
+| Container | situation-nats-e2e |
+| Image | nats:2.15.3 |
+| Client port | 14222 |
+| Monitoring port | 18222 |
+| Persistent volume | situation-nats-e2e-data |
+
+#### Initial Environment Provisioning
+
+If the dedicated E2E environment does not already exist, create it from the repository root:
 
 ```bash
 docker run -d \
-  --name situation-nats-integration-test \
+  --name situation-nats-e2e \
   -p 127.0.0.1:14222:4222 \
   -p 127.0.0.1:18222:8222 \
   -v "$PWD/infrastructure/nats/nats-server.conf:/etc/nats/nats-server.conf:ro" \
-  -v situation-nats-integration-test-data:/data \
+  -v situation-nats-e2e-data:/data \
   nats:2.15.3 \
   -c /etc/nats/nats-server.conf
+```
+
+Verify JetStream health:
+
+```bash
+curl -fsS \
+  'http://localhost:18222/healthz?js-enabled-only=true'
 ```
 
 Provision JetStream resources:
@@ -208,10 +288,20 @@ Provision JetStream resources:
 ```bash
 NATS_URL=nats://127.0.0.1:14222 \
 NATS_MONITOR_URL=http://127.0.0.1:18222 \
-./infrastructure/nats/scripts/bootstrap.sh
+bash infrastructure/nats/scripts/bootstrap.sh
 ```
 
-Execute the integration test:
+#### Reusing an Existing Environment
+
+If the E2E environment has already been provisioned and stopped, restart the existing container:
+
+```bash
+docker start situation-nats-e2e
+```
+
+Verify JetStream health before executing the integration test.
+
+#### Running the Integration Test
 
 ```bash
 RUN_NATS_INTEGRATION_TESTS=true \
@@ -222,15 +312,31 @@ mvn -f simulators/mobile-unit-simulator/pom.xml \
 
 The integration test verifies publication acknowledgements, stored Protobuf content, message subjects, headers and duplicate detection.
 
-After testing, remove only the dedicated integration test resources:
+The integration test passed during the post-code-review regression verification on 2026-12-08.
+
+#### Regression Verification Summary
+
+| Test Category | Passed | Failures | Errors |
+|---|---:|---:|---:|
+| Unit tests | 53 | 0 | 0 |
+| Integration tests | 1 | 0 | 0 |
+| **Total** | **54** | **0** | **0** |
+
+All 54 simulator tests passed across the separate unit and integration test executions.
+
+#### Test Environment Cleanup
+
+After testing, stop the dedicated E2E container:
 
 ```bash
-docker stop situation-nats-integration-test
-docker rm situation-nats-integration-test
-docker volume rm situation-nats-integration-test-data
+docker stop situation-nats-e2e
 ```
 
-Do not remove the primary development environment or its data volume.
+Retain the container and its persistent volume for future regression verification.
+
+Test messages remain subject to the configured JetStream retention limits.
+
+Do not remove the primary development environment, the dedicated service integration test environment or their persistent data volumes.
 
 ## Monitoring
 
@@ -263,6 +369,11 @@ Application logs report completed simulation ticks, acknowledged events, duplica
 - Network interruption and broker failure scenarios require additional testing.
 - Production throughput and latency targets have not been verified.
 - Authentication and TLS are not configured in the local development environment.
+- Boundary redirection uses a heuristic movement strategy rather than a physically accurate reflection model.
+- Nonzero displacement between every pair of consecutive position observations is not guaranteed.
+- Movement is limited to 1,000 substeps per mobile unit per simulation tick.
+- Extremely small simulation areas may introduce floating-point precision limitations.
+- Aggregate substep workload and worst-case simulation performance have not been benchmarked.
 
 ## Related Documentation
 
@@ -271,3 +382,5 @@ Application logs report completed simulation ticks, acknowledged events, duplica
 - [Messaging Architecture](../../docs/architecture/messaging-architecture.md)
 - [Architecture Decision Records](../../docs/adr/README.md)
 - [Simulator Verification Report](../../docs/verification/mobile-unit-simulator-verification.md)
+- [Sprint 2 Final Regression Verification](../../docs/verification/sprint-02-final-regression-verification.md)
+- [Sprint 2 Code Review Verification](../../docs/verification/sprint-02-code-review-verification.md)

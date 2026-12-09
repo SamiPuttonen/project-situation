@@ -118,6 +118,43 @@ class SimulationEngineTest {
     }
 
     @Test
+    void shouldNotFreezeMovingUnitsWithinSmallSimulationArea() {
+
+        var smallAreaConfig = SimulatorConfig.fromEnvironment(
+                Map.of(
+                        "SIMULATION_RADIUS_METERS", "1",
+                        "MOBILE_UNIT_COUNT", "10",
+                        "RANDOM_SEED", "42"));
+
+        var engine = new SimulationEngine(smallAreaConfig);
+
+        var before = engine.getMobileUnits();
+
+        var after = engine.tick(
+                smallAreaConfig.updateInterval());
+
+        for (int i = 0; i < before.size(); i++) {
+
+            var original = before.get(i);
+            var updated = after.get(i);
+
+            double movement = distanceMeters(
+                    original.latitude(),
+                    original.longitude(),
+                    updated.latitude(),
+                    updated.longitude());
+
+
+            assertTrue(
+                    movement > 0.001,
+                    () -> original.id()
+                            + " remained stationary despite positive speed: "
+                            + original.speedKmh()
+                            + " km/h");
+        }
+    }
+
+    @Test
     void shouldPreserveUnitIdentifiersAndSpeeds() {
 
         var engine = new SimulationEngine(config);
@@ -213,6 +250,166 @@ class SimulationEngineTest {
                 () -> unit.id()
                         + " exceeded simulation boundary: "
                         + distance);
+    }
+
+    @Test
+    void shouldKeepMovingUnitsWithinSmallSimulationBoundary() {
+
+        var smallAreaConfig = SimulatorConfig.fromEnvironment(
+                Map.of(
+                        "SIMULATION_RADIUS_METERS", "1",
+                        "RANDOM_SEED", "42"));
+
+        var engine = new SimulationEngine(smallAreaConfig);
+
+        for (int tick = 0; tick < 100; tick++) {
+
+            var units = engine.tick(
+                    smallAreaConfig.updateInterval());
+
+            for (var unit : units) {
+
+                double distance = distanceMeters(
+                        smallAreaConfig.centerLatitude(),
+                        smallAreaConfig.centerLongitude(),
+                        unit.latitude(),
+                        unit.longitude());
+
+                assertTrue(
+                        distance <= smallAreaConfig
+                                .simulationRadiusMeters() + 0.000001,
+                        () -> unit.id()
+                                + " exceeded simulation boundary: "
+                                + distance);
+            }
+        }
+    }
+
+    @Test
+    void shouldProduceDeterministicSubstepMovement() {
+
+        var smallAreaConfig = SimulatorConfig.fromEnvironment(
+                Map.of(
+                        "SIMULATION_RADIUS_METERS", "1",
+                        "RANDOM_SEED", "42"));
+
+        var first = new SimulationEngine(smallAreaConfig);
+        var second = new SimulationEngine(smallAreaConfig);
+
+        for (int tick = 0; tick < 100; tick++) {
+
+            assertEquals(
+                    first.tick(smallAreaConfig.updateInterval()),
+                    second.tick(smallAreaConfig.updateInterval()));
+        }
+    }
+
+    @Test
+    void shouldMaintainMovementAcrossMultipleSmallAreaTicks() {
+
+        var smallAreaConfig = SimulatorConfig.fromEnvironment(
+                Map.of(
+                        "SIMULATION_RADIUS_METERS", "1",
+                        "RANDOM_SEED", "42"));
+
+        var engine = new SimulationEngine(smallAreaConfig);
+
+        double[] accumulatedDisplacement =
+                new double[smallAreaConfig.mobileUnitCount()];
+
+        for (int tick = 0; tick < 100; tick++) {
+
+            var before = engine.getMobileUnits();
+
+            var after = engine.tick(
+                    smallAreaConfig.updateInterval());
+
+            for (int i = 0; i < before.size(); i++) {
+
+                var original = before.get(i);
+                var updated = after.get(i);
+
+                accumulatedDisplacement[i] += distanceMeters(
+                        original.latitude(),
+                        original.longitude(),
+                        updated.latitude(),
+                        updated.longitude());
+
+                assertEquals(original.id(), updated.id());
+
+                assertEquals(
+                        original.speedKmh(),
+                        updated.speedKmh());
+            }
+        }
+
+        for (int i = 0; i < accumulatedDisplacement.length; i++) {
+
+            assertTrue(
+                    accumulatedDisplacement[i] > 0.001,
+                    "Unit index " + i
+                            + " remained stationary across multiple ticks");
+        }
+    }
+
+    @Test
+    void shouldKeepZeroSpeedUnitsStationary() {
+
+        var stationaryConfig = SimulatorConfig.fromEnvironment(
+                Map.of(
+                        "MIN_SPEED_KMH", "0",
+                        "MAX_SPEED_KMH", "0",
+                        "SIMULATION_RADIUS_METERS", "1"));
+
+        var engine = new SimulationEngine(stationaryConfig);
+
+        var before = engine.getMobileUnits();
+
+        var after = engine.tick(
+                stationaryConfig.updateInterval());
+
+        for (int i = 0; i < before.size(); i++) {
+
+            var original = before.get(i);
+            var updated = after.get(i);
+
+            double displacement = distanceMeters(
+                    original.latitude(),
+                    original.longitude(),
+                    updated.latitude(),
+                    updated.longitude());
+
+            assertEquals(0.0, displacement, 0.000001);
+            assertEquals(0.0, updated.speedKmh());
+        }
+    }
+
+    @Test
+    void shouldRejectExcessiveSubstepsWithoutChangingState() {
+
+        var smallAreaConfig = SimulatorConfig.fromEnvironment(
+                Map.of(
+                        "SIMULATION_RADIUS_METERS", "1",
+                        "RANDOM_SEED", "42"));
+
+        var engine = new SimulationEngine(smallAreaConfig);
+        var reference = new SimulationEngine(smallAreaConfig);
+
+        var before = engine.getMobileUnits();
+
+        var exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> engine.tick(Duration.ofHours(1)));
+
+        assertTrue(
+                exception.getMessage().contains(
+                        "too many simulation substeps"));
+
+        assertEquals(before, engine.getMobileUnits());
+
+        assertEquals(
+                reference.tick(smallAreaConfig.updateInterval()),
+                engine.tick(smallAreaConfig.updateInterval()));
     }
 
     private static double distanceMeters(

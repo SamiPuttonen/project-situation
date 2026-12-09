@@ -28,6 +28,8 @@ The project explores modern software architecture through practical implementati
 | Architecture foundation | Completed |
 | Event messaging foundation | Implemented and verified |
 | Sprint 2 technical acceptance | Accepted — 2026-12-08 |
+| AI-assisted code review | Completed — 3 findings corrected |
+| Post-code-review regression | Passed — 341 automated tests |
 | Target release | v0.4.0 — pending merge and release |
 | Next proposed sprint | Operational State and Persistence Foundation |
 | Development approach | Incremental and architecture-driven |
@@ -134,12 +136,15 @@ The Java-based Mobile Unit Simulator generates synthetic mobile unit position te
 Implemented capabilities include:
 
 - Configurable and deterministic geographic simulation.
+- Adaptive substep movement for small simulation areas.
+- Geographic boundary handling.
+- Bounded simulation workload with pre-update validation.
 - Continuous and finite execution.
 - Shared Protocol Buffers event contracts.
 - JetStream publish acknowledgments.
 - Broker-side duplicate detection.
 - Graceful shutdown.
-- 47 automated unit tests.
+- 53 automated unit tests.
 - One automated JetStream integration test.
 
 The simulator provides the first operational telemetry producer for the distributed Project SITUATION architecture.
@@ -185,28 +190,37 @@ See:
 
 ## Automated Testing and Quality
 
-### Java Module Regression Baseline
+### Java Module Regression Verification
 
-Final regression verification date: December 8, 2026.
+Latest regression verification date: December 8, 2026.
+
+The original Sprint 2 acceptance regression successfully verified 335 automated tests.
+
+Following an AI-assisted code review, six additional simulation engine tests were introduced, and the complete Java module regression suite was executed again.
 
 | Component | Unit tests | Integration tests | Total |
 |---|---:|---:|---:|
 | Shared Event Contracts | 14 | 0 | 14 |
-| Mobile Unit Simulator | 47 | 1 | 48 |
+| Mobile Unit Simulator | 53 | 1 | 54 |
 | Telemetry Processing Service | 249 | 24 | 273 |
-| **Total** | **310** | **25** | **335** |
+| **Total** | **316** | **25** | **341** |
 
-All 335 distinct automated tests passed across four
-successful Maven builds, with no failures or errors.
+All 341 distinct automated tests passed across four successful Maven builds, with no failures or errors.
 
-The simulator integration test was intentionally skipped during
-the default simulator build and successfully executed separately.
+The simulator integration test was intentionally skipped during the default simulator build and successfully executed separately.
 
 All three isolated messaging environments were verified.
-The observed development environment state remained unchanged,
-and the isolated test containers were stopped successfully.
 
-See the [Sprint 2 Final Regression Verification](docs/verification/sprint-02-final-regression-verification.md).
+The observed development environment state remained unchanged, original durable consumer states were preserved, and no temporary test consumers remained.
+
+The isolated test containers were stopped successfully while retaining their persistent data volumes for future regression verification.
+
+All Telemetry Processing Service code coverage metrics remained unchanged following the code review corrections.
+
+Verification reports:
+
+- [Sprint 2 Final Regression Verification](docs/verification/sprint-02-final-regression-verification.md) — original 335-test acceptance baseline.
+- [Sprint 2 Code Review Verification](docs/verification/sprint-02-code-review-verification.md) — post-review 341-test regression verification.
 
 ### Telemetry Processing Service Code Coverage
 
@@ -244,6 +258,52 @@ unverified.
 These results establish a functional messaging foundation.
 They do not constitute production high-availability
 certification or exactly-once processing guarantees.
+
+### AI-Assisted Code Review and Verification
+
+Project SITUATION explores AI-assisted software engineering as part of a structured, architecture-driven development process.
+
+AI assistance supports architectural analysis, implementation, documentation, test design, troubleshooting and code review.
+
+Engineering decisions, acceptance criteria and final verification remain under human responsibility.
+
+During the Sprint 2 pull request review, GitHub Copilot identified three implementation issues:
+
+- Two XML declaration compatibility defects in Maven project files.
+- One simulation movement edge case affecting small geographic simulation areas.
+
+All three findings were independently investigated, reproduced and corrected.
+
+The simulation movement correction followed a test-driven defect resolution process:
+
+1. Analyze the reported defect.
+2. Reproduce the defect using a deterministic regression test.
+3. Implement an initial correction.
+4. Investigate remaining failures.
+5. Refine the implementation.
+6. Verify the corrected behavior.
+7. Extend regression test coverage.
+8. Execute the complete Java module regression suite.
+9. Verify code coverage and infrastructure state.
+10. Document the results and remaining limitations.
+
+The first simulation correction did not fully resolve the reported behavior. Further diagnostic analysis revealed repetitive boundary movement patterns, which were addressed through an additional refinement of the movement algorithm.
+
+The final verification results were:
+
+| Verification | Result |
+|---|---:|
+| Code review findings corrected | 3/3 |
+| Additional regression tests | 6 |
+| Automated tests passed | 341/341 |
+| Successful Maven builds | 4/4 |
+| Code coverage quality gates | 3/3 |
+| Infrastructure verification checks | 12/12 |
+| Environment cleanup checks | 6/6 |
+
+AI-generated findings and proposed corrections are treated as engineering hypotheses that require independent verification rather than automatically accepted solutions.
+
+The complete review process, including unsuccessful intermediate results, corrective actions, verification evidence and known limitations, is documented in the [Sprint 2 Code Review Verification Report](docs/verification/sprint-02-code-review-verification.md).
 
 ## Technology Stack
 
@@ -407,11 +467,18 @@ Sprint 2 was technically accepted on December 8, 2026.
 
 - [Sprint 2 Completion Report](docs/planning/sprint-02-completion-report.md)
 - [Final Regression Verification](docs/verification/sprint-02-final-regression-verification.md)
+- [Code Review Verification](docs/verification/sprint-02-code-review-verification.md)
 - [Requirements Traceability Matrix](docs/requirements/requirements-traceability-matrix.md)
 - [Development Backlog](docs/planning/development-backlog.md)
 
+The subsequent AI-assisted code review and post-review
+regression verification were completed on December 8, 2026.
+
+All identified review findings were corrected, and all
+341 automated Java module tests passed.
+
 The requirements traceability matrix covers 30 system-level
-requirements. The development backlog contains 48 identified
+requirements. The development backlog contains 52 identified
 development and verification activities.
 
 Technical acceptance applies to the implemented event messaging
@@ -477,6 +544,11 @@ Future development areas include:
 - Map tile provider configuration requires further work.
 - Offline map support is not implemented.
 - Automated CI/CD integration is planned.
+- Simulator boundary handling uses a heuristic movement algorithm.
+- Nonzero displacement between consecutive simulated position observations is not guaranteed.
+- Simulation movement is limited to 1,000 substeps per mobile unit per tick.
+- Extremely small simulation areas may introduce numerical precision limitations.
+- Worst-case aggregate simulation workload has not been benchmarked.
 
 ## Disclaimer
 

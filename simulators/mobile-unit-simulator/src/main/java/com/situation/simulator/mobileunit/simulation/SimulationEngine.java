@@ -14,13 +14,15 @@ public final class SimulationEngine {
 
     private static final double EARTH_RADIUS_METERS = 6_371_000.0;
     private static final double MAX_HEADING_CHANGE = 10.0;
+    private static final double MAX_SUBSTEP_RADIUS_RATIO = 0.5;
+    private static final int MAX_SUBSTEPS_PER_TICK = 1_000;
+    private static final double BOUNDARY_REDIRECTION_OFFSET_DEGREES = 30.0;
 
     private final SimulatorConfig config;
     private final Random random;
     private final List<MobileUnit> mobileUnits;
 
     public SimulationEngine(SimulatorConfig config) {
-
         this.config = Objects.requireNonNull(config);
         this.random = new Random(config.randomSeed());
         this.mobileUnits = new ArrayList<>();
@@ -29,7 +31,6 @@ public final class SimulationEngine {
     }
 
     private void initializeMobileUnits() {
-
         for (int i = 1; i <= config.mobileUnitCount(); i++) {
 
             String id = String.format(
@@ -67,7 +68,6 @@ public final class SimulationEngine {
     }
 
     public List<MobileUnit> tick(Duration elapsed) {
-
         Objects.requireNonNull(elapsed);
 
         if (elapsed.isNegative()) {
@@ -82,6 +82,22 @@ public final class SimulationEngine {
         double elapsedSeconds = elapsed.toSeconds()
                 + elapsed.toNanosPart() / 1_000_000_000.0;
 
+        double maxSubstepDistance =
+                config.simulationRadiusMeters()
+                        * MAX_SUBSTEP_RADIUS_RATIO;
+
+        // Validate the workload before modifying simulation state
+        // or consuming random values.
+        for (MobileUnit unit : mobileUnits) {
+
+            double distance =
+                    unit.speedKmh() / 3.6 * elapsedSeconds;
+
+            calculateSubstepCount(
+                    distance,
+                    maxSubstepDistance);
+        }
+
         for (int i = 0; i < mobileUnits.size(); i++) {
 
             MobileUnit unit = mobileUnits.get(i);
@@ -93,46 +109,89 @@ public final class SimulationEngine {
             double heading = normalizeHeading(
                     unit.headingDegrees() + headingChange);
 
-            double distance = unit.speedKmh()
-                    / 3.6 * elapsedSeconds;
+            double distance =
+                    unit.speedKmh() / 3.6 * elapsedSeconds;
 
-            Position candidate = move(
+            int substepCount = calculateSubstepCount(
+                    distance,
+                    maxSubstepDistance);
+
+            double substepDistance =
+                    distance / substepCount;
+
+            Position position = new Position(
                     unit.latitude(),
-                    unit.longitude(),
-                    heading,
-                    distance);
+                    unit.longitude());
 
-            if (distanceFromCenter(candidate)
-                    > config.simulationRadiusMeters()) {
+            for (int step = 0; step < substepCount; step++) {
 
-                heading = bearingTo(
-                        unit.latitude(),
-                        unit.longitude(),
-                        config.centerLatitude(),
-                        config.centerLongitude());
-
-                candidate = move(
-                        unit.latitude(),
-                        unit.longitude(),
+                Position candidate = move(
+                        position.latitude(),
+                        position.longitude(),
                         heading,
-                        distance);
+                        substepDistance);
 
                 if (distanceFromCenter(candidate)
                         > config.simulationRadiusMeters()) {
 
-                    candidate = new Position(
-                            unit.latitude(),
-                            unit.longitude());
+                    heading = bearingTo(
+                            position.latitude(),
+                            position.longitude(),
+                            config.centerLatitude(),
+                            config.centerLongitude());
+
+                    if (substepCount > 1) {
+                        heading = normalizeHeading(
+                                heading + BOUNDARY_REDIRECTION_OFFSET_DEGREES);
+                    }
+
+                    candidate = move(
+                            position.latitude(),
+                            position.longitude(),
+                            heading,
+                            substepDistance);
+
+                    if (distanceFromCenter(candidate)
+                            > config.simulationRadiusMeters()) {
+                        candidate = position;
+                    }
                 }
+
+                position = candidate;
             }
 
             mobileUnits.set(i, unit.withPosition(
-                    candidate.latitude(),
-                    candidate.longitude(),
+                    position.latitude(),
+                    position.longitude(),
                     heading));
         }
 
         return getMobileUnits();
+    }
+
+    private static int calculateSubstepCount(
+            double distance,
+            double maxSubstepDistance) {
+
+        if (distance == 0.0) {
+            return 1;
+        }
+
+        double requiredSubsteps =
+                Math.ceil(distance / maxSubstepDistance);
+
+        if (!Double.isFinite(requiredSubsteps)
+                || requiredSubsteps > MAX_SUBSTEPS_PER_TICK) {
+
+            throw new IllegalArgumentException(
+                    "Movement requires too many simulation substeps: "
+                            + requiredSubsteps
+                            + " (maximum: "
+                            + MAX_SUBSTEPS_PER_TICK
+                            + ")");
+        }
+
+        return Math.max(1, (int) requiredSubsteps);
     }
 
     private double distanceFromCenter(Position position) {
