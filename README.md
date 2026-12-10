@@ -23,14 +23,17 @@ The project explores modern software architecture through practical implementati
 
 | Attribute | Value |
 |---|---|
-| Latest tagged version | v0.3.0 |
+| Release version | v0.4.0 |
+| Previous release | v0.3.0 |
 | Development phase | Sprint 2 — Event Messaging Foundation |
 | Architecture foundation | Completed |
 | Event messaging foundation | Implemented and verified |
 | Sprint 2 technical acceptance | Accepted — 2026-12-08 |
 | AI-assisted code review | Completed — 3 findings corrected |
 | Post-code-review regression | Passed — 341 automated tests |
-| Target release | v0.4.0 — pending merge and release |
+| Repository integration | Completed — 2026-12-10 |
+| Pull request | #2 — Merged |
+| Sprint 2 merge commit | `5fde139` |
 | Next proposed sprint | Operational State and Persistence Foundation |
 | Development approach | Incremental and architecture-driven |
 
@@ -483,6 +486,18 @@ development and verification activities.
 
 Technical acceptance applies to the implemented event messaging
 foundation, not the complete system or MVP.
+
+Sprint 2 was successfully integrated into the main branch
+on December 10, 2026, through pull request #2.
+
+All ten sprint development commits were preserved through
+merge commit `5fde139`.
+
+The resulting main branch was verified to contain the same
+repository content as the accepted development branch.
+
+The release version for the completed event messaging
+foundation is `v0.4.0`.
 
 ## Planned Development
 
