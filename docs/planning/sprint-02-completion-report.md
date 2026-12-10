@@ -7,17 +7,19 @@
 | Project | Project SITUATION |
 | Sprint | Sprint 2 |
 | Sprint name | Event Messaging Foundation |
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Date | 2026-12-10 |
+| Sprint status | Completed |
 | Technical acceptance | Accepted — 2026-12-08 |
 | AI-assisted code review | Completed — all 3 findings corrected |
 | Post-code-review regression | Passed — 341 automated tests |
 | Pull request | #2 — Merged |
 | Repository integration | Completed — 2026-12-10 |
 | Merge commit | `5fde139` |
-| Development branch | feature/event-messaging-foundation |
-| Release status | Repository integration completed — tag publication pending |
-| Target release | v0.4.0 |
+| Development branch | feature/event-messaging-foundation — removed after merge |
+| Release status | Released and verified — 2026-12-10 |
+| Release version | v0.4.0 |
+| Release commit | `83391a5` |
 | Previous release | v0.3.0 |
 
 ## 2. Executive Summary
@@ -51,8 +53,16 @@ The resulting main branch was successfully synchronized
 and verified to contain the same repository content as
 the accepted development branch.
 
-Release tag creation and publication remain the final
-release activities.
+Release `v0.4.0` was successfully created, published
+and verified on December 10, 2026.
+
+The sprint development branch was subsequently removed
+from both the local repository and GitHub.
+
+All sprint development commits, merge history and
+release tags have been preserved.
+
+Sprint 2 is formally completed.
 
 The sprint does not deliver a complete integrated MVP. Persistent operational state, transactional idempotency, operational APIs and operator client backend integration remain future development activities.
 
@@ -75,15 +85,16 @@ They consolidate the development objectives, architecture decisions, implementat
 | OBJ-009 | Verify broker recovery and service readiness | Accepted |
 | OBJ-010 | Establish automated testing and quality gates | Accepted |
 | OBJ-011 | Complete architecture and implementation documentation | Accepted |
-| OBJ-012 | Integrate and release Sprint 2 deliverables | Pending — release tag publication |
+| OBJ-012 | Integrate and release Sprint 2 deliverables | Accepted |
+
+All twelve Sprint 2 objectives have been accepted.
 
 Documentation validation, pull request review,
-repository integration and main branch verification
+repository integration, main branch verification,
+release tag publication and release verification
 have been successfully completed.
 
-The remaining release objective shall be completed
-through the creation and publication of the approved
-release tag `v0.4.0`.
+All Sprint 2 completion criteria have been satisfied.
 
 ## 4. Delivered Capabilities
 
@@ -657,8 +668,11 @@ Documentation validation, pull request finalization,
 repository integration and main branch verification
 have been successfully completed.
 
-The remaining release activity is the creation and
-publication of the approved release tag `v0.4.0`.
+Release `v0.4.0` has been successfully created,
+published and verified.
+
+The technical acceptance decision remains valid
+for the released implementation.
 
 This confirmation does not extend the accepted scope to complete system acceptance, production readiness certification or MVP acceptance.
 
@@ -696,12 +710,79 @@ The following activities establish the formal Sprint 2 completion and release cr
 
 - [x] Merge the sprint development branch into main.
 - [x] Verify the resulting main branch.
-- [ ] Create and publish the approved release tag.
+- [x] Create and publish the approved release tag.
+- [x] Verify the local and remote release tag identifiers.
+- [x] Verify the release target commit.
+- [x] Remove the fully merged sprint development branch.
+- [x] Verify repository state and preserved Git history.
 
 The approved release identifier is `v0.4.0`.
 
-Release completion shall be recorded only after the
-required Git operations have been verified.
+All release completion criteria have been satisfied.
+
+### 14.1. Release Verification Record
+
+| Attribute | Value |
+|---|---|
+| Release version | v0.4.0 |
+| Release name | Event Messaging Foundation |
+| Release date | 2026-12-10 |
+| Release type | Annotated Git tag |
+| Tag creation time | 2026-12-10 19:01:11 EET |
+| Tag object SHA | `25a98acf839215a9b9b40362de34764d9ab33a8c` |
+| Release commit SHA | `83391a517651e528398facca78c27162c3ed08f6` |
+| Merge commit | `5fde139` |
+| Verified implementation baseline | `a7da1bf` |
+| Pull request | #2 |
+| Development commits preserved | 10 |
+| Local and remote tag consistency | Verified |
+| Release verification | PASS |
+| Feature branch cleanup | Completed |
+
+The release commit differs from the verified
+implementation baseline only in release documentation.
+
+No application source code or infrastructure
+configuration changes were introduced after the
+successful post-code-review regression verification.
+
+The published release tag remains immutable.
+
+This final sprint closure record is maintained in a
+subsequent documentation-only commit and is not part
+of the original v0.4.0 tagged repository snapshot.
+
+### 14.2. Final Sprint Closure Decision
+
+**Sprint 2 status: COMPLETED**
+
+**Technical acceptance: PASS**
+
+**Release verification: PASS**
+
+All twelve sprint objectives have been accepted.
+
+All 341 automated Java module tests passed during
+the final post-code-review regression verification.
+
+All three enforced code coverage quality gates
+were satisfied.
+
+All three identified code review findings were
+corrected and resolved.
+
+The distributed event messaging foundation is
+accepted as the completed Sprint 2 deliverable.
+
+The acceptance decision does not constitute
+complete MVP acceptance or production readiness
+certification.
+
+The proposed next development phase is Sprint 3 —
+Operational State and Persistence Foundation.
+
+Sprint 3 scope and acceptance criteria shall be
+established separately before implementation.
 
 ## 15. Related Documentation
 
@@ -740,3 +821,4 @@ required Git operations have been verified.
 | 1.0.0 | 2026-12-08 | Initial Sprint 2 completion report and technical acceptance decision. |
 | 1.1.0 | 2026-12-08 | Added AI-assisted code review findings, corrective actions, post-review regression verification and technical acceptance confirmation. |
 | 1.2.0 | 2026-12-10 | Recorded pull request completion, repository integration, main branch verification and release preparation. |
+| 1.3.0 | 2026-12-10 | Recorded successful release publication, release verification, feature branch cleanup and final Sprint 2 closure decision. |
