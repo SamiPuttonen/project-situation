@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package situation.common.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.situation.contracts.common.v1";
+option java_multiple_files = true;
+option java_outer_classname = "EventMetadataProto";
+
+// Common metadata shared by Project SITUATION events.
+message EventMetadata {
+
+  // Globally unique and stable event identifier (UUID).
+  string event_id = 1;
+
+  // Logical event type without the major version suffix.
+  string event_type = 2;
+
+  // Major version of the event contract.
+  uint32 schema_version = 3;
+
+  // Time when the observed event occurred.
+  google.protobuf.Timestamp occurred_at = 4;
+
+  // Identifier of the originating component.
+  string source = 5;
+
+  // Optional identifier linking related events.
+  optional string correlation_id = 6;
+}

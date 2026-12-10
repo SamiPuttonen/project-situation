@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package situation.telemetry.v1;
+
+import "situation/common/v1/event_metadata.proto";
+
+option java_package = "com.situation.contracts.telemetry.v1";
+option java_multiple_files = true;
+option java_outer_classname = "SensorTemperatureProto";
+
+// Temperature observation reported by a sensor.
+message SensorTemperatureEvent {
+
+  situation.common.v1.EventMetadata metadata = 1;
+
+  string sensor_id = 2;
+
+  // Observed temperature in degrees Celsius.
+  optional double temperature_celsius = 3;
+}

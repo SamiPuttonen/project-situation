@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: telemetry-processing-service
+  lifecycle:
+    timeout-per-shutdown-phase: ${SPRING_SHUTDOWN_TIMEOUT:25s}
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: never
+      show-components: always
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,nats,telemetryWorker
+
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Telemetry Processing Service
+    description: Event-driven telemetry processing for Project SITUATION
+    version: 0.1.0-SNAPSHOT
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.situation.telemetry: ${TELEMETRY_LOG_LEVEL:INFO}
+
+situation:
+  nats:
+    url: ${NATS_URL:nats://127.0.0.1:4222}
+    connection-name: ${NATS_CONNECTION_NAME:telemetry-processing-service}
+    connection-timeout: ${NATS_CONNECTION_TIMEOUT:5s}
+    reconnect-wait: ${NATS_RECONNECT_WAIT:2s}
+    max-reconnects: ${NATS_MAX_RECONNECTS:-1}
+    stream: ${NATS_STREAM:TELEMETRY}
+    consumer: ${NATS_CONSUMER:TELEMETRY_PROCESSOR}
+
+  consumer:
+    batch-size: ${CONSUMER_BATCH_SIZE:10}
+    fetch-timeout: ${CONSUMER_FETCH_TIMEOUT:1s}
+
+  runtime:
+    auto-startup: ${RUNTIME_AUTO_STARTUP:false}
+    failure-backoff: ${RUNTIME_FAILURE_BACKOFF:2s}
+    shutdown-timeout: ${RUNTIME_SHUTDOWN_TIMEOUT:15s}

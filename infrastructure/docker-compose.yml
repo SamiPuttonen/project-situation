@@ -1,0 +1,30 @@
+name: project-situation
+
+services:
+  nats:
+    image: nats:2.15.3
+    container_name: situation-nats
+
+    command:
+      - "-c"
+      - "/etc/nats/nats-server.conf"
+
+    ports:
+      - "127.0.0.1:4222:4222"
+      - "127.0.0.1:8222:8222"
+
+    volumes:
+      - ./nats/nats-server.conf:/etc/nats/nats-server.conf:ro
+      - nats-data:/data
+
+    restart: unless-stopped
+
+    networks:
+      - situation-network
+
+volumes:
+  nats-data:
+
+networks:
+  situation-network:
+    driver: bridge

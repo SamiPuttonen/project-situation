@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package situation.telemetry.v1;
+
+import "situation/common/v1/event_metadata.proto";
+
+option java_package = "com.situation.contracts.telemetry.v1";
+option java_multiple_files = true;
+option java_outer_classname = "MobileUnitPositionProto";
+
+// Position observation reported by a mobile unit.
+message MobileUnitPositionEvent {
+
+  situation.common.v1.EventMetadata metadata = 1;
+
+  // Unique identifier of the mobile unit.
+  string mobile_unit_id = 2;
+
+  // WGS84 latitude in decimal degrees (-90 to 90).
+  optional double latitude = 3;
+
+  // WGS84 longitude in decimal degrees (-180 to 180).
+  optional double longitude = 4;
+
+  // Optional altitude above mean sea level in meters.
+  optional double altitude_meters = 5;
+}

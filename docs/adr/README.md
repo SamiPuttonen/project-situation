@@ -11,19 +11,19 @@ ADRs capture the context, considered alternatives, rationale, and consequences o
 | ID | Decision | Status |
 |---|---|---|
 | [ADR-0001](0001-monorepo.md) | Adopt a Monorepo Structure | Accepted |
-| ADR-0002 | Adopt NATS JetStream for Event Messaging | Planned |
-| ADR-0003 | Use Protocol Buffers for Event Serialization | Planned |
+| [ADR-0002](0002-nats-jetstream.md) | Adopt NATS JetStream for Event Messaging | Accepted |
+| [ADR-0003](0003-protocol-buffers.md) | Use Protocol Buffers for Event Serialization | Accepted |
 | ADR-0004 | Use Qt Quick and QML for the Operator Client | Planned |
 | ADR-0005 | Separate API and Telemetry Processing Services | Planned |
 | ADR-0006 | Define Database Ownership and Access Boundaries | Planned |
-| ADR-0007 | Adopt At-Least-Once Delivery and Idempotent Processing | Planned |
-| ADR-0008 | Adopt Docker Compose for Local Infrastructure | Planned |
+| [ADR-0007](0007-at-least-once-delivery.md) | Adopt At-Least-Once Delivery and Idempotent Processing | Accepted |
+| [ADR-0008](0008-docker-compose.md) | Adopt Docker Compose for Local Infrastructure | Accepted |
 | ADR-0009 | Use REST and WebSocket for Client Communication | Planned |
 | ADR-0010 | Adopt C4 and Structurizr DSL for Architecture Documentation | Planned |
 | ADR-0011 | Ensure Offline-Capable Map Visualization | Planned |
 
-## ADR Status Definitions
 
+## ADR Status Definitions
 - **Planned:** A decision topic has been identified, but an ADR has not yet been created.
 - **Proposed:** A decision has been documented and is awaiting acceptance.
 - **Accepted:** The decision has been approved.
