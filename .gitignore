@@ -1,4 +1,3 @@
-cat > .gitignore <<'EOF'
 # macOS
 .DS_Store
 .AppleDouble
@@ -62,6 +61,13 @@ target/
 *.key
 *.p12
 *.jks
+*.pfx
+*.keystore
+*.nkey
+*.nk
+*.creds
+id_rsa
+id_ed25519
 
 # Temporary files
 *.tmp
