@@ -13,7 +13,7 @@ CONSUMER_NAME="TELEMETRY_PROCESSOR"
 
 echo "Project SITUATION - NATS Bootstrap"
 echo "=================================="
-echo "NATS server: ${NATS_URL}"
+echo "NATS server: configured endpoint"
 
 # Verify required tools.
 for tool in nats curl; do
