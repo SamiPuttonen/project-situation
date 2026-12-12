@@ -2,10 +2,10 @@
 
 | Document information | Value |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Date | 2026-12-12 |
 | Project release baseline | v0.4.0 |
-| Status | Initial source publication review |
+| Status | Source publication license review completed |
 | Maintainer | Sami Puttonen |
 
 ## 1. Purpose and Scope
@@ -39,6 +39,10 @@ Third-party software, libraries, generated materials, tools, and data remain sub
 The project copyright notice does not replace, restrict, or override rights granted under applicable third-party licenses.
 
 Public availability of the project source code does not imply that the original project materials are distributed under an open-source license.
+
+The project's copyright and usage terms are documented in [LICENSE.md](LICENSE.md).
+
+All three Project SITUATION Maven modules explicitly declare the project's All rights reserved licensing terms in their POM metadata. These declarations do not alter the licenses of third-party dependencies.
 
 ## 3. Qt Desktop Client
 
@@ -113,7 +117,7 @@ Module: `simulators/mobile-unit-simulator`
 | jnats | 2.21.1 | Apache 2.0 |
 | Protocol Buffers Java | 4.33.0 | BSD 3-Clause |
 | SLF4J | 2.0.17 | MIT |
-| Logback | 1.5.18 | EPL 1.0 or LGPL 2.1, according to reviewed metadata |
+| Logback | 1.5.18 | EPL 1.0 or LGPL (version unspecified in reviewed Maven metadata) |
 | Bouncy Castle LTS | 2.73.7 | MIT-style license |
 | JUnit Jupiter | 5.13.4 | EPL 2.0 |
 
@@ -375,7 +379,8 @@ do
         org.codehaus.mojo:license-maven-plugin:2.5.0:add-third-party \
         -Dlicense.excludedScopes= \
         -Dlicense.includeTransitiveDependencies=true \
-        -Dlicense.failOnMissing=false
+        -Dlicense.failOnMissing=false \
+        -Dlicense.force=true || break
 done
 ```
 
@@ -396,6 +401,33 @@ Such metadata may be incomplete, inconsistent, outdated, or insufficient to desc
 The reporting command does not enforce a license compliance gate.
 
 Missing or ambiguous license information must be investigated using upstream source repositories, original license files, and applicable distribution terms.
+
+### 8.5 License Metadata Verification
+
+On December 12, 2026, project-specific license metadata was added to all three Maven modules.
+
+The effective Maven POM of each module was verified to contain exactly one project license declaration: All rights reserved.
+
+The shared event contracts artifact was rebuilt and installed in the local Maven repository. All 14 event contract unit tests passed.
+
+Dependency license reports were regenerated using License Maven Plugin version 2.5.0 and compared against the preserved baseline reports.
+
+| Verification metric | Before | After |
+|---|---:|---:|
+| Explicit project license declarations | 0 | 3 |
+| Dependency license reports | 3 | 3 |
+| Total dependency report entries | 106 | 106 |
+| External dependency entries | 104 | 104 |
+| Internal dependency entries | 2 | 2 |
+| Unknown license entries | 2 | 0 |
+
+All 104 external dependency report entries remained unchanged.
+
+The two internal shared event contracts entries changed from Unknown license to All rights reserved.
+
+All 21 automated baseline comparison checks passed.
+
+These results confirm the expected project license metadata changes at the Maven model and dependency report levels. They do not establish binary integrity, dependency security, or complete legal license compliance.
 
 ## 9. Distribution Considerations
 

@@ -19,6 +19,15 @@
         events to NATS JetStream.
     </description>
 
+    <licenses>
+        <license>
+            <name>All rights reserved</name>
+            <url>https://github.com/SamiPuttonen/project-situation/blob/main/LICENSE.md</url>
+            <distribution>repo</distribution>
+            <comments>See the Project SITUATION Copyright and Usage Notice.</comments>
+        </license>
+    </licenses>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>

@@ -575,4 +575,21 @@ It is not intended for operational use in safety-critical environments.
 
 ## License
 
-To be determined.
+Copyright © 2026 Sami Puttonen.
+
+**All rights reserved.**
+
+Project SITUATION is an independently maintained personal software
+engineering and architecture portfolio project.
+
+The source code and documentation are made available for inspection
+and evaluation. Public availability does not constitute the granting
+of an open-source license.
+
+Third-party software, libraries, tools, services, and data remain
+subject to their respective licenses and applicable terms.
+
+For further information, see:
+
+- [Project Copyright and Usage Notice](LICENSE.md)
+- [Third-Party Notices and Attribution](THIRD-PARTY-NOTICES.md)
