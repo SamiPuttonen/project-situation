@@ -5,12 +5,14 @@
 | Attribute | Value |
 |---|---|
 | Project | Project SITUATION |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Created | 2026-12-08 |
-| Last updated | 2026-12-08 |
+| Last updated | 2026-12-12 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
-| Total backlog items | 52 |
+| Total backlog items | 61 |
+| Open items | 60 |
+| Completed items | 1 |
 
 ## 2. Purpose
 
@@ -27,6 +29,8 @@ The additional items address source code formatting,
 simulation numerical precision, aggregate simulation
 workload and extended movement verification.
 
+The public repository preparation review introduced nine additional items and completed TD-010. The release baseline remains Sprint 2; these changes do not define a new sprint commitment.
+
 ## 3. Backlog Management
 
 Backlog identifiers shall remain stable throughout the project lifecycle.
@@ -38,7 +42,7 @@ Priority definitions:
 - **Low:** Improvement with limited immediate impact.
 - **Deferred:** Development intentionally postponed until justified by project requirements.
 
-All initial backlog items are considered open. Priorities shall be reviewed during sprint planning.
+Items are Open unless explicitly marked Completed. Completed items retain their identifiers and implementation and verification evidence. Priorities shall be reviewed during sprint planning. Public repository readiness decisions are separate from Sprint 2 acceptance.
 
 Individual backlog items may subsequently be transferred to GitHub Issues while retaining their original identifiers.
 
@@ -54,10 +58,16 @@ Individual backlog items may subsequently be transferred to GitHub Issues while 
 | TD-006 | Introduce Protobuf schema compatibility checks | Medium |
 | TD-007 | Improve consumer lifecycle handling in exceptional shutdown scenarios | Medium |
 | TD-008 | Define stream capacity and retention based on measured workloads | High |
-| TD-009 | Define component and project release versioning conventions | Medium |
-| TD-010 | Resolve Qt map tile provider watermark issue | Low |
+| TD-009 | Define component and project release versioning conventions and centralized component version management | Medium |
+| TD-010 | Resolve Qt map tile provider watermark issue — **Completed** | Low |
 | TD-011 | Establish IDE-independent source code formatting | Medium |
 | TD-012 | Improve numerical robustness of small-area simulation movement | Low |
+| TD-013 | Introduce automated software composition analysis using OWASP Dependency-Check | High |
+| TD-014 | Centralize Maven dependency and plugin version management | Medium |
+| TD-015 | Prevent external repository lookups for internal Maven SNAPSHOT artifacts | Low |
+| TD-016 | Assess and update Bouncy Castle LTS dependency | High |
+| TD-017 | Establish container image integrity and vulnerability management | High |
+| TD-018 | Introduce automated dependency license compliance verification | Medium |
 
 Expected failure logging improvements shall preserve meaningful production diagnostics and unexpected test failure information.
 
@@ -78,6 +88,24 @@ Numerical robustness improvements shall evaluate floating-point precision limita
 
 The objective is to establish predictable simulation behavior within a documented and supported numerical operating range.
 
+### 4.1. Public Repository Review Follow-up
+
+TD-009 shall distinguish project release versions from component versions and evaluate centralized management across the desktop client and backend modules.
+
+TD-010 is Completed. Commit `b2a2d713c419bb4915b62b717f08c6706f175a88` configures the OpenStreetMap tile service, application identification and attribution. Manual desktop client verification on December 11, 2026 confirmed removal of the API key watermark, visible attribution, working attribution link and basic map and simulation behavior. Runtime tile policy compliance remains open under VER-015.
+
+TD-013 shall introduce a pinned OWASP Dependency-Check plugin version across all three Maven modules, covering direct and transitive dependencies. CI/CD shall retain machine-readable and human-readable reports, support a configurable CVSS threshold, reviewed and documented suppressions, cached vulnerability data updates, secure NVD API key handling if needed, scheduled scans and verification of the failing quality gate. The threshold remains to be decided. This extends TD-005.
+
+TD-014 shall evaluate a shared Maven parent, dependencyManagement and pluginManagement while preserving compatibility with Spring Boot dependency management.
+
+TD-015 shall investigate external metadata lookups for internal SNAPSHOT artifacts and establish controlled artifact resolution. No source code upload has been established.
+
+TD-016 shall assess Bouncy Castle LTS 2.73.7 against applicable security advisories and evaluate a compatible corrected version. Any update shall be followed by regression verification. Applicability of the reported vulnerabilities remains unverified. Complete the assessment before the public repository visibility decision; record remediation or explicit risk acceptance as appropriate.
+
+TD-017 shall evaluate digest pinning, image provenance and integrity verification, automated vulnerability scanning and controlled image updates. No image integrity or vulnerability audit is implied by the existing license review.
+
+TD-018 shall establish reproducible dependency license reports, missing or ambiguous license detection, a reviewed license policy and maintenance of Third-Party Notices. License compliance verification is distinct from vulnerability assessment.
+
 ## 5. Architecture Development
 
 | ID | Description | Priority |
@@ -95,10 +123,17 @@ The objective is to establish predictable simulation behavior within a documente
 | ARCH-011 | C3 component architecture documentation | Medium |
 | ARCH-012 | Complete Qt and C4 architecture decisions — ADR-0004 and ADR-0010 | Medium |
 | ARCH-013 | Offline-capable map architecture — ADR-0011 | Medium |
+| ARCH-014 | Establish Qt binary distribution license compliance strategy | Medium |
 
 Persistent idempotency shall follow the transactional processing principles defined in ADR-0007.
 
 Production deployment and security requirements shall be addressed before exposing the system beyond controlled development environments.
+
+ARCH-012 shall complete retrospective Qt and C4 architecture decisions using implementation evidence and documented rationale.
+
+ARCH-013 shall evaluate offline and self-hosted map services, external service privacy, operational geographic information exposure and restricted-network deployment.
+
+ARCH-014 shall assess applicable Qt binary distribution obligations before distributing compiled packages, including license notices, source availability, library replacement or relinking, and packaging requirements. The current source publication review does not certify binary distribution.
 
 ## 6. Functional Development
 
@@ -117,8 +152,11 @@ Production deployment and security requirements shall be addressed before exposi
 | FEAT-011 | Historical event retrieval |
 | FEAT-012 | Alert acknowledgement |
 | FEAT-013 | Operational filtering and sensor visualization |
+| FEAT-014 | Improve operator map zoom controls and input handling |
 
 Functional development priorities shall be determined during sprint planning based on architectural dependencies and MVP requirements.
+
+FEAT-014 has a proposed Low priority and shall evaluate mouse and trackpad zoom behavior and explicit zoom-in and zoom-out controls.
 
 ## 7. Future Verification
 
@@ -138,6 +176,7 @@ Functional development priorities shall be determined during sprint planning bas
 | VER-012 | Resource efficiency and platform portability | NFR-014, NFR-016 |
 | VER-013 | Aggregate simulation workload and worst-case performance benchmarking | NFR-014 |
 | VER-014 | Extended simulation movement and geographic boundary verification | FR-011, NFR-012 |
+| VER-015 | Verify runtime map tile service policy compliance | NFR-008, NFR-016 (related; provisional) |
 
 Quantitative acceptance criteria shall remain aligned with the non-functional requirements baseline.
 
@@ -170,27 +209,50 @@ The simulation algorithm is intended for synthetic telemetry generation rather t
 
 Verification shall establish documented operating limits without assuming that every pair of consecutive position observations must exhibit nonzero displacement.
 
+VER-015 has a proposed Medium priority and shall verify actual tile request destinations, application User-Agent, caching, prefetching behavior and attribution against the applicable tile service policy. The requirement references are provisional and do not establish that the policy is fully covered by existing requirements. Coordinate this activity with ARCH-013.
+
 ## 8. Backlog Summary
 
-| Category | Items |
-|---|---:|
-| Technical debt | 12 |
-| Architecture development | 13 |
-| Functional development | 13 |
-| Future verification | 14 |
-| **Total** | **52** |
+| Category | Total items | Open | Completed |
+|---|---:|---:|---:|
+| Technical debt | 18 | 17 | 1 |
+| Architecture development | 14 | 14 | 0 |
+| Functional development | 14 | 14 | 0 |
+| Future verification | 15 | 15 | 0 |
+| **Total** | **61** | **60** | **1** |
 
-The initial backlog contained 48 identified development
-and verification activities.
+The initial backlog contained 48 identified development and verification activities. Four additional items were introduced following the Sprint 2 AI-assisted code review. Nine additional items were introduced during public repository preparation, and TD-010 was completed.
 
-Four additional items were introduced following the
-Sprint 2 AI-assisted code review.
+None of the original 52 backlog items constituted a known release blocker within the verified Sprint 2 Event Messaging Foundation scope. This historical acceptance does not establish public repository readiness.
 
-The current backlog contains 52 open items.
+### 8.1. Public Repository Review Traceability
 
-None of the identified backlog items constitutes a known
-release blocker within the verified Sprint 2 Event
-Messaging Foundation scope.
+| Review finding | Disposition | Evidence or follow-up |
+|---|---|---|
+| PRR-001 | Resolved | `1ebf3c9` |
+| PRR-002 | Resolved | `dc72f51` |
+| PRR-003 | Resolved | `1b512d2` |
+| PRR-004 | Mitigated for future commits | Local Git noreply configuration; historical email exposure accepted by maintainer |
+| PRR-005 / PRR-006 | Resolved | TD-010; `b2a2d71` |
+| PRR-OBS-001 | Backlog | TD-009 |
+| PRR-OBS-002 | Publication preparation | 306.2–306.3 |
+| PRR-OBS-003 | Publication preparation | 306.4 |
+| PRR-OBS-004 | Backlog | ARCH-012 |
+| PRR-OBS-005 | Publication preparation | 306.6 |
+| PRR-OBS-006 | Publication preparation and backlog | 306.6; VER-013 |
+| PRR-OBS-007 | Publication preparation | 306.7 |
+| PRR-OBS-008 | Resolved | `f647e53` |
+| PRR-OBS-009 | Backlog | ARCH-013 |
+| PRR-OBS-010 | Backlog | TD-017 |
+| PRR-OBS-011 | Backlog | TD-014 |
+| PRR-OBS-012 | Resolved | `c87cee3` |
+| PRR-OBS-013 | Backlog | TD-015 |
+| PRR-OBS-014 | Backlog; pre-publication assessment | TD-016 |
+| PRR-OBS-015 | Backlog | ARCH-014 |
+| PRR-OBS-016 | Backlog | FEAT-014 |
+| PRR-OBS-017 | Backlog | VER-015 |
+| Automated software composition analysis | Backlog | TD-013 |
+| Automated license compliance verification | Backlog | TD-018 |
 
 ## 9. Preliminary Development Roadmap
 
@@ -245,6 +307,8 @@ The roadmap represents a preliminary architectural development sequence rather t
 - [ADR-0007 — At-Least-Once Delivery and Idempotent Processing](../adr/0007-at-least-once-delivery.md)
 - [Sprint 2 Completion Report](sprint-02-completion-report.md)
 - [Sprint 2 Code Review Verification](../verification/sprint-02-code-review-verification.md)
+- [Project Copyright and Usage Notice](../../LICENSE.md)
+- [Third-Party Notices](../../THIRD-PARTY-NOTICES.md)
 
 ## 11. Maintenance
 
