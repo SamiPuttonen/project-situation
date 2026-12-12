@@ -81,4 +81,6 @@ test-results/
 # Structurizr generated workspace and local state
 /docs/architecture/workspace.json
 /docs/architecture/.structurizr/
+/docs/workspace.json
+/docs/.structurizr/
 

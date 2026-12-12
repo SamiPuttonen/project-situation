@@ -132,6 +132,6 @@ Cross-version compatibility testing, application-level validation and messaging 
 - Production artifact publishing is not yet configured.
 
 ## Related Documentation
-- [ADR-0003 – Protocol Buffers](../docs/adr/0003-protocol-buffers.md)
-- [ADR-0007 – At-Least-Once Delivery](../docs/adr/0007-at-least-once-delivery.md)
+- [ADR-0003 – Protocol Buffers](../docs/adr/decisions/0003-protocol-buffers.md)
+- [ADR-0007 – At-Least-Once Delivery](../docs/adr/decisions/0007-at-least-once-delivery.md)
 - [Messaging Architecture](../docs/architecture/messaging-architecture.md)

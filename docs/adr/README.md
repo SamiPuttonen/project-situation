@@ -10,14 +10,14 @@ ADRs capture the context, considered alternatives, rationale, and consequences o
 
 | ID | Decision | Status |
 |---|---|---|
-| [ADR-0001](0001-monorepo.md) | Adopt a Monorepo Structure | Accepted |
-| [ADR-0002](0002-nats-jetstream.md) | Adopt NATS JetStream for Event Messaging | Accepted |
-| [ADR-0003](0003-protocol-buffers.md) | Use Protocol Buffers for Event Serialization | Accepted |
+| [ADR-0001](decisions/0001-monorepo.md) | Adopt a Monorepo Structure | Accepted |
+| [ADR-0002](decisions/0002-nats-jetstream.md) | Adopt NATS JetStream for Event Messaging | Accepted |
+| [ADR-0003](decisions/0003-protocol-buffers.md) | Use Protocol Buffers for Event Serialization | Accepted |
 | ADR-0004 | Use Qt Quick and QML for the Operator Client | Planned |
 | ADR-0005 | Separate API and Telemetry Processing Services | Planned |
 | ADR-0006 | Define Database Ownership and Access Boundaries | Planned |
-| [ADR-0007](0007-at-least-once-delivery.md) | Adopt At-Least-Once Delivery and Idempotent Processing | Accepted |
-| [ADR-0008](0008-docker-compose.md) | Adopt Docker Compose for Local Infrastructure | Accepted |
+| [ADR-0007](decisions/0007-at-least-once-delivery.md) | Adopt At-Least-Once Delivery and Idempotent Processing | Accepted |
+| [ADR-0008](decisions/0008-docker-compose.md) | Adopt Docker Compose for Local Infrastructure | Accepted |
 | ADR-0009 | Use REST and WebSocket for Client Communication | Planned |
 | ADR-0010 | Adopt C4 and Structurizr DSL for Architecture Documentation | Planned |
 | ADR-0011 | Ensure Offline-Capable Map Visualization | Planned |

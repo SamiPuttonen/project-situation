@@ -3,8 +3,7 @@
 ## Status
 Accepted
 
-## Date
-2026-12-04
+Date: 2026-12-04
 
 ## Context
 Project SITUATION consists of independently deployable applications and services communicating through asynchronous events.
@@ -158,10 +157,10 @@ Protocol Buffers supports the incremental development and independent deployment
 - ADR-0009 – Use REST and WebSocket for Client Communication (planned).
 
 ## Related Documentation
-- [Software Architecture](../architecture/README.md)
-- [C4 Architecture Model](../architecture/workspace.dsl)
-- [Functional Requirements](../requirements/functional-requirements.md)
-- [Non-functional Requirements](../requirements/non-functional-requirements.md)
+- [Software Architecture](../../architecture/README.md)
+- [C4 Architecture Model](../../workspace.dsl)
+- [Functional Requirements](../../requirements/functional-requirements.md)
+- [Non-functional Requirements](../../requirements/non-functional-requirements.md)
 
 ## Review Conditions
 This decision shall be reconsidered if:

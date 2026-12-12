@@ -3,8 +3,7 @@
 ## Status
 Accepted
 
-## Date
-2026-12-04
+Date: 2026-12-04
 
 ## Context
 Project SITUATION is a distributed, event-driven situational awareness platform. Its services communicate asynchronously through NATS JetStream.

@@ -5,13 +5,13 @@
 | Attribute | Value |
 |---|---|
 | Project | Project SITUATION |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Created | 2026-12-08 |
 | Last updated | 2026-12-12 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
-| Total backlog items | 61 |
-| Open items | 60 |
+| Total backlog items | 62 |
+| Open items | 61 |
 | Completed items | 1 |
 
 ## 2. Purpose
@@ -30,6 +30,8 @@ simulation numerical precision, aggregate simulation
 workload and extended movement verification.
 
 The public repository preparation review introduced nine additional items and completed TD-010. The release baseline remains Sprint 2; these changes do not define a new sprint commitment.
+
+The subsequent architecture visualization and documentation integration verification introduced TD-019 to address known Structurizr hyperlink compatibility limitations.
 
 ## 3. Backlog Management
 
@@ -68,6 +70,7 @@ Individual backlog items may subsequently be transferred to GitHub Issues while 
 | TD-016 | Assess and update Bouncy Castle LTS dependency | High |
 | TD-017 | Establish container image integrity and vulnerability management | High |
 | TD-018 | Introduce automated dependency license compliance verification | Medium |
+| TD-019 | Introduce automated Structurizr documentation hyperlink transformation | Low |
 
 Expected failure logging improvements shall preserve meaningful production diagnostics and unexpected test failure information.
 
@@ -105,6 +108,8 @@ TD-016 shall assess Bouncy Castle LTS 2.73.7 against applicable security advisor
 TD-017 shall evaluate digest pinning, image provenance and integrity verification, automated vulnerability scanning and controlled image updates. No image integrity or vulnerability audit is implied by the existing license review.
 
 TD-018 shall establish reproducible dependency license reports, missing or ambiguous license detection, a reviewed license policy and maintenance of Third-Party Notices. License compliance verification is distinct from vulnerability assessment.
+
+TD-019 shall evaluate and introduce an automated documentation preparation process that transforms repository-relative hyperlinks into Structurizr-compatible navigation links where supported. Canonical Markdown source files shall remain unchanged, and repository-relative hyperlinks shall remain valid. Transformation shall be deterministic and reproducible, supported internal navigation links shall resolve correctly, and unsupported destinations shall be handled explicitly. Generated documentation artifacts shall remain outside version control. Automated hyperlink regression verification shall be available. The known navigation limitations are accepted for the current development phase. No specific sprint commitment is established.
 
 ## 5. Architecture Development
 
@@ -215,13 +220,13 @@ VER-015 has a proposed Medium priority and shall verify actual tile request dest
 
 | Category | Total items | Open | Completed |
 |---|---:|---:|---:|
-| Technical debt | 18 | 17 | 1 |
+| Technical debt | 19 | 18 | 1 |
 | Architecture development | 14 | 14 | 0 |
 | Functional development | 14 | 14 | 0 |
 | Future verification | 15 | 15 | 0 |
-| **Total** | **61** | **60** | **1** |
+| **Total** | **62** | **61** | **1** |
 
-The initial backlog contained 48 identified development and verification activities. Four additional items were introduced following the Sprint 2 AI-assisted code review. Nine additional items were introduced during public repository preparation, and TD-010 was completed.
+The initial backlog contained 48 identified development and verification activities. Four additional items were introduced following the Sprint 2 AI-assisted code review. Nine additional items were introduced during public repository preparation, and TD-010 was completed. One further item was introduced during architecture visualization and documentation integration verification.
 
 None of the original 52 backlog items constituted a known release blocker within the verified Sprint 2 Event Messaging Foundation scope. This historical acceptance does not establish public repository readiness.
 
@@ -253,6 +258,7 @@ None of the original 52 backlog items constituted a known release blocker within
 | PRR-OBS-017 | Backlog | VER-015 |
 | Automated software composition analysis | Backlog | TD-013 |
 | Automated license compliance verification | Backlog | TD-018 |
+| Structurizr documentation hyperlink compatibility | Accepted limitation; backlog | TD-019; [Known Navigation Limitations](../architecture/README.md#known-navigation-limitations) |
 
 ## 9. Preliminary Development Roadmap
 
@@ -304,7 +310,7 @@ The roadmap represents a preliminary architectural development sequence rather t
 - [Software Architecture](../architecture/README.md)
 - [Messaging Architecture](../architecture/messaging-architecture.md)
 - [Architecture Decision Records](../adr/README.md)
-- [ADR-0007 — At-Least-Once Delivery and Idempotent Processing](../adr/0007-at-least-once-delivery.md)
+- [ADR-0007 — At-Least-Once Delivery and Idempotent Processing](../adr/decisions/0007-at-least-once-delivery.md)
 - [Sprint 2 Completion Report](sprint-02-completion-report.md)
 - [Sprint 2 Code Review Verification](../verification/sprint-02-code-review-verification.md)
 - [Project Copyright and Usage Notice](../../LICENSE.md)

@@ -87,7 +87,7 @@ nats --server nats://127.0.0.1:4222 \
 ### Related Documentation
 - [Messaging Architecture](../docs/architecture/messaging-architecture.md)
 - [Messaging Infrastructure Verification Report](../docs/verification/messaging-infrastructure-verification.md)
-- [ADR-0007: At-Least-Once Delivery and Idempotent Processing](../docs/adr/0007-at-least-once-delivery.md)
+- [ADR-0007: At-Least-Once Delivery and Idempotent Processing](../docs/adr/decisions/0007-at-least-once-delivery.md)
 
 
 ## Starting the Infrastructure
@@ -227,9 +227,9 @@ The standalone NATS server represents a single point of failure.
 This configuration must not be used unchanged in production environments.
 
 ## Related Architecture Decisions
-- [ADR-0002 – Adopt NATS JetStream for Event Messaging](../docs/adr/0002-nats-jetstream.md)
-- [ADR-0003 – Use Protocol Buffers for Event Serialization](../docs/adr/0003-protocol-buffers.md)
-- [ADR-0008 – Adopt Docker Compose for Local Infrastructure](../docs/adr/0008-docker-compose.md)
+- [ADR-0002 – Adopt NATS JetStream for Event Messaging](../docs/adr/decisions/0002-nats-jetstream.md)
+- [ADR-0003 – Use Protocol Buffers for Event Serialization](../docs/adr/decisions/0003-protocol-buffers.md)
+- [ADR-0008 – Adopt Docker Compose for Local Infrastructure](../docs/adr/decisions/0008-docker-compose.md)
 
 ## References
 - https://docs.nats.io/
