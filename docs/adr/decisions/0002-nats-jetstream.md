@@ -3,8 +3,7 @@
 ## Status
 Accepted
 
-## Date
-2026-12-04
+Date: 2026-12-04
 
 ## Context
 Project SITUATION is a distributed, event-driven situational awareness platform that collects, processes, and visualizes real-time operational information.
@@ -179,10 +178,10 @@ NATS JetStream enables incremental implementation while preserving the option to
 - [ADR-0008 – Adopt Docker Compose for Local Infrastructure](0008-docker-compose.md)
 
 ## Related Documentation
-- [Software Architecture](../architecture/README.md)
-- [C4 Architecture Model](../architecture/workspace.dsl)
-- [Functional Requirements](../requirements/functional-requirements.md)
-- [Non-functional Requirements](../requirements/non-functional-requirements.md)
+- [Software Architecture](../../architecture/README.md)
+- [C4 Architecture Model](../../workspace.dsl)
+- [Functional Requirements](../../requirements/functional-requirements.md)
+- [Non-functional Requirements](../../requirements/non-functional-requirements.md)
 
 ## Review Conditions
 This decision shall be reconsidered if:

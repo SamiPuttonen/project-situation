@@ -3,8 +3,7 @@
 ## Status
 Accepted
 
-## Date
-2026-12-04
+Date: 2026-12-04
 
 ## Context
 Project SITUATION requires multiple infrastructure components to support its distributed, event-driven architecture.
@@ -124,10 +123,10 @@ The initial NATS JetStream deployment demonstrated successful startup, health mo
 - ADR-0002 – Adopt NATS JetStream for Event Messaging.
 
 ## Related Documentation
-- [Infrastructure Documentation](../../infrastructure/README.md)
-- [Software Architecture](../architecture/README.md)
-- [C4 Architecture Model](../architecture/workspace.dsl)
-- [Non-functional Requirements](../requirements/non-functional-requirements.md)
+- [Infrastructure Documentation](../../../infrastructure/README.md)
+- [Software Architecture](../../architecture/README.md)
+- [C4 Architecture Model](../../workspace.dsl)
+- [Non-functional Requirements](../../requirements/non-functional-requirements.md)
 
 ## Review Conditions
 This decision shall be reconsidered if:

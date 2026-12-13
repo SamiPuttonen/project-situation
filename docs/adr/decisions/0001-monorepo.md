@@ -4,9 +4,7 @@
 
 Accepted
 
-## Date
-
-2026-12-02
+Date: 2026-12-02
 
 ## Context
 
@@ -178,10 +176,10 @@ The monorepo shall not introduce unnecessary source-level coupling between indep
 
 ## Related Documentation
 
-- [Project Vision](../requirements/vision.md)
-- [Non-functional Requirements](../requirements/non-functional-requirements.md)
-- [Software Architecture](../architecture/README.md)
-- [C4 Architecture Model](../architecture/workspace.dsl)
+- [Project Vision](../../requirements/vision.md)
+- [Non-functional Requirements](../../requirements/non-functional-requirements.md)
+- [Software Architecture](../../architecture/README.md)
+- [C4 Architecture Model](../../workspace.dsl)
 
 ## Review Conditions
 

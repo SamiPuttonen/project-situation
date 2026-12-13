@@ -23,6 +23,31 @@ Item {
     Plugin {
         id: mapPlugin
         name: "osm"
+
+        PluginParameter {
+            name: "osm.useragent"
+            value: "ProjectSITUATION"
+        }
+
+        PluginParameter {
+            name: "osm.mapping.prefetching_style"
+            value: "NoPrefetching"
+        }
+
+        PluginParameter {
+            name: "osm.mapping.custom.host"
+            value: "https://tile.openstreetmap.org/"
+        }
+
+        PluginParameter {
+            name: "osm.mapping.custom.datacopyright"
+            value: '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+        }
+
+        PluginParameter {
+            name: "osm.mapping.providersrepository.disabled"
+            value: true
+        }
     }
 
     Map {
@@ -39,8 +64,14 @@ Item {
         zoomLevel: 13
         copyrightsVisible: true
 
+        onCopyrightLinkActivated: (link) => {
+            Qt.openUrlExternally(link)
+        }
+
         onMapReadyChanged: {
             if (mapReady) {
+                let customMapFound = false
+
                 for (let i = 0; i < supportedMapTypes.length; ++i) {
                     console.log(
                         "Map type:",
@@ -48,13 +79,18 @@ Item {
                         supportedMapTypes[i].name
                     )
 
-                    if (supportedMapTypes[i].style === MapType.StreetMap) {
+                    if (supportedMapTypes[i].style === MapType.CustomMap) {
                         activeMapType = supportedMapTypes[i]
+                        customMapFound = true
                         break
                     }
                 }
 
-                console.log("Active map type:", activeMapType.name)
+                if (customMapFound) {
+                    console.log("Active map type:", activeMapType.name)
+                } else {
+                    console.error("Custom map type is not available")
+                }
             }
         }
 

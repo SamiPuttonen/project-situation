@@ -39,10 +39,7 @@ public class NatsConfiguration {
                 )
                 .build();
 
-        log.info(
-                "Connecting to NATS: {}",
-                properties.url()
-        );
+        log.info("Connecting to configured NATS endpoint");
 
         Connection connection = Nats.connect(options);
 

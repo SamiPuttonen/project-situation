@@ -1,10 +1,10 @@
 # Messaging Architecture
 
-## 1. Purpose
+## Purpose
 This document defines the messaging architecture, subject naming conventions and event communication principles for Project SITUATION.
 The architecture supports asynchronous communication between independently deployable components using NATS JetStream and Protocol Buffers.
 
-## 2. Architectural Principles
+## Architectural Principles
 - Asynchronous communication between backend components.
 - Persistent delivery of operational events.
 - Explicit producer and consumer acknowledgements.
@@ -15,7 +15,7 @@ The architecture supports asynchronous communication between independently deplo
 - Observable messaging infrastructure.
 - Support for on-premises deployment.
 
-## 3. Messaging Technology
+## Messaging Technology
 NATS JetStream provides persistent event messaging.
 
 Protocol Buffers provides the serialization format for application events.
@@ -24,7 +24,7 @@ Core NATS may be used for explicitly defined non-persistent communication where 
 
 Operational telemetry shall be published through JetStream.
 
-## 4. Subject Naming Convention
+## Subject Naming Convention
 Subjects shall follow this structure:
 
 `situation.<domain>.<entity>.<event>.v<major>`
@@ -48,7 +48,7 @@ Subjects shall follow this structure:
 - Include the major event contract version as the final token.
 - Wildcards shall be used for subscriptions and stream filters, not concrete published subjects.
 
-## 5. Event Domains
+## Event Domains
 | Domain | Responsibility |
 |---|---|
 | telemetry | Raw observations from mobile units and sensors |
@@ -57,7 +57,7 @@ Subjects shall follow this structure:
 
 Additional domains shall be introduced when justified by functional requirements.
 
-## 6. Initial Subject Catalogue
+## Initial Subject Catalogue
 | Subject | Description |
 |---|---|
 | situation.telemetry.mobileunit.position.v1 | Mobile unit position observation |
@@ -77,7 +77,7 @@ Protocol Buffers contracts have been implemented for the five telemetry event ty
 
 The state and alert event domains remain part of the planned architecture.
 
-## 7. JetStream Streams
+## JetStream Streams
 
 ### TELEMETRY
 Status: Provisioned and verified through manual and automated integration testing.
@@ -105,7 +105,7 @@ Retention and delivery requirements for planned streams shall be defined separat
 
 Stream subject filters shall not overlap unintentionally.
 
-## 8. Consumers
+## Consumers
 
 ### TELEMETRY_PROCESSOR
 
@@ -127,7 +127,7 @@ Independent logical consumers requiring their own copy of an event shall use sep
 
 Replicas of the same logical processing service may share a durable pull consumer.
 
-## 9. Event Contracts
+## Event Contracts
 Application events shall use Protocol Buffers.
 
 Event contracts shall define:
@@ -149,13 +149,13 @@ The implemented contracts provide the foundation for versioned telemetry communi
 
 See the [Shared Event Contracts](../../schemas/) for the current schema definitions.
 
-## 10. Event Versioning
+## Event Versioning
 Backward-compatible schema changes should retain the existing subject major version.
 Breaking event contract changes shall introduce a new major version.
 Producers and consumers shall support an explicitly defined migration strategy when incompatible event versions coexist.
 Removed Protocol Buffers field numbers and names shall be reserved where applicable.
 
-## 11. Delivery and Processing Semantics
+## Delivery and Processing Semantics
 Persistent events shall use JetStream publish acknowledgements.
 Producers shall preserve event identifiers across retries and should use the Nats-Msg-Id header for broker-side deduplication.
 Consumers shall acknowledge events only after successful processing.
@@ -163,31 +163,31 @@ Database-backed consumers shall implement transactional idempotency as defined i
 Global event ordering is not guaranteed. Consumers shall tolerate duplicate deliveries and relevant out-of-order events.
 At-least-once delivery is subject to configured retention, storage and delivery limits.
 
-## 12. Failure Management
+## Failure Management
 Transient failures shall be eligible for retry or redelivery.
 Permanently failed events and exhausted delivery attempts shall be observable.
 The detailed retry, quarantine and recovery policies remain to be defined.
 Maximum delivery attempts do not automatically move failed events to a dead-letter stream.
 Reliable publication of derived events following database transactions requires a separately defined consistency mechanism.
 
-## 13. Infrastructure Provisioning
+## Infrastructure Provisioning
 Stream and consumer configurations are maintained as version-controlled JSON files under `infrastructure/nats`.
 The bootstrap script provisions missing resources without intentionally replacing existing streams or consumers.
 Existing resource configurations are not automatically reconciled with version-controlled configuration files.
 
-## 14. Development Limitations
+## Development Limitations
 The initial development environment uses a single NATS server with file-backed storage.
 The current configuration does not provide high availability, production authentication, transport encryption or disaster recovery.
 Initial retention, acknowledgement and delivery settings are development defaults rather than validated production capacity limits.
 Temporary JSON smoke-test payloads are not part of the application event contract.
 
-## 15. Related Architecture Decisions
+## Related Architecture Decisions
 - ADR-0002: Adopt NATS JetStream for Event Messaging
 - ADR-0003: Use Protocol Buffers for Event Serialization
 - ADR-0007: Adopt At-Least-Once Delivery and Idempotent Processing
 - ADR-0008: Adopt Docker Compose for Local Infrastructure
 
-## 16. Open Architecture Questions
+## Open Architecture Questions
 - Derived event publication and transactional outbox.
 - Failed event quarantine and recovery.
 - Event ordering and stale state prevention.

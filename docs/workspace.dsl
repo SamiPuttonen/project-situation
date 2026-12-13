@@ -7,6 +7,8 @@ workspace "Project SITUATION" "Distributed Real-Time Situational Awareness Platf
         administrator = person "Administrator" "Monitors and configures the system."
 
         situation = softwareSystem "Project SITUATION" "Collects, processes and visualizes real-time operational information." {
+            !docs architecture
+            !adrs adr/decisions adrtools
 
             operatorClient = container "Operator Client" "Provides interactive situational awareness, map visualization and alert management." "C++20, Qt, QML" {
                 tags "Desktop Application"
@@ -39,17 +41,17 @@ workspace "Project SITUATION" "Distributed Real-Time Situational Awareness Platf
 
         // System context relationships
 
-        operator -> situation "Monitors operational information and acknowledges alerts"
+        operator -> situation "Monitors operational information and acknowledges alerts" "Desktop application"
 
-        administrator -> situation "Monitors and configures the system"
+        administrator -> situation "Monitors and configures the system" "HTTPS"
 
-        mobileUnitSimulator -> situation "Publishes position and status events"
+        mobileUnitSimulator -> situation "Publishes position and status events" "NATS / Protobuf"
 
-        sensorSimulator -> situation "Publishes sensor telemetry events"
+        sensorSimulator -> situation "Publishes sensor telemetry events" "NATS / Protobuf"
 
         // Container relationships
 
-        operator -> operatorClient "Monitors operational state and manages alerts"
+        operator -> operatorClient "Monitors operational state and manages alerts" "Qt desktop GUI"
 
         administrator -> situationApi "Accesses administrative and health interfaces" "HTTPS"
 
@@ -131,6 +133,10 @@ workspace "Project SITUATION" "Distributed Real-Time Situational Awareness Platf
                 color #707070
             }
         }
+    }
+
+    configuration {
+        scope softwaresystem
     }
 }
 
