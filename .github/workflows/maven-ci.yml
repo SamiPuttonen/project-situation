@@ -1,0 +1,130 @@
+name: Maven CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maven-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Maven build and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-jdk: false
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-dependency-path: '**/pom.xml'
+
+      - name: Display build environment
+        run: |
+          java -version
+          mvn -version
+          docker --version
+
+      - name: Install NATS CLI
+        shell: bash
+        run: |
+          PACKAGE="nats-0.5.2-amd64.deb"
+
+          curl --fail --silent --show-error --location \
+            --retry 3 \
+            "https://github.com/nats-io/natscli/releases/download/v0.5.2/${PACKAGE}" \
+            --output "${RUNNER_TEMP}/${PACKAGE}"
+
+          echo "9deec26a2d37f6d185f4b0e666223c1d0a4eae451f13e261fd74bd6ae1f77c37  ${RUNNER_TEMP}/${PACKAGE}" \
+            | sha256sum --check
+
+          sudo dpkg -i "${RUNNER_TEMP}/${PACKAGE}"
+
+          nats --version
+
+      - name: Start isolated NATS brokers
+        shell: bash
+        run: |
+          docker run -d \
+            --name situation-nats-e2e \
+            -p 127.0.0.1:14222:4222 \
+            -p 127.0.0.1:18222:8222 \
+            -v "$PWD/infrastructure/nats/nats-server.conf:/etc/nats/nats-server.conf:ro" \
+            -v situation-nats-e2e-data:/data \
+            nats:2.15.3 \
+            -c /etc/nats/nats-server.conf
+
+          docker run -d \
+            --name situation-nats-it \
+            -p 127.0.0.1:24222:4222 \
+            -p 127.0.0.1:28222:8222 \
+            -v "$PWD/infrastructure/nats/nats-server.conf:/etc/nats/nats-server.conf:ro" \
+            -v situation-nats-it-data:/data \
+            nats:2.15.3 \
+            -c /etc/nats/nats-server.conf
+
+      - name: Bootstrap NATS brokers
+        shell: bash
+        run: |
+          NATS_URL=nats://127.0.0.1:14222 \
+          NATS_MONITOR_URL=http://127.0.0.1:18222 \
+          bash infrastructure/nats/scripts/bootstrap.sh
+
+          NATS_URL=nats://127.0.0.1:24222 \
+          NATS_MONITOR_URL=http://127.0.0.1:28222 \
+          bash infrastructure/nats/scripts/bootstrap.sh
+
+      - name: Build shared event contracts
+        working-directory: schemas
+        run: |
+          mvn --batch-mode --no-transfer-progress \
+            clean install
+
+      - name: Build and test mobile unit simulator
+        working-directory: simulators/mobile-unit-simulator
+        env:
+          RUN_NATS_INTEGRATION_TESTS: 'true'
+        run: |
+          mvn --batch-mode --no-transfer-progress \
+            clean verify
+
+      - name: Build and test telemetry processing service
+        working-directory: services/telemetry-processing-service
+        run: |
+          mvn --batch-mode --no-transfer-progress \
+            clean verify -Pintegration-tests
+
+      - name: Display NATS diagnostics on failure
+        if: failure()
+        run: |
+          docker logs --tail 100 situation-nats-e2e || true
+          docker logs --tail 100 situation-nats-it || true
+
+      - name: Remove isolated NATS infrastructure
+        if: always()
+        run: |
+          docker rm -f \
+            situation-nats-e2e \
+            situation-nats-it || true
+
+          docker volume rm \
+            situation-nats-e2e-data \
+            situation-nats-it-data || true
