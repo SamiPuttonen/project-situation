@@ -7,7 +7,7 @@
 | Project | Project SITUATION |
 | Version | 0.4.0 |
 | Created | 2026-12-08 |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-15 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
 | Total backlog items | 62 |
@@ -270,10 +270,27 @@ None of the original 52 backlog items constituted a known release blocker within
 - Initial telemetry processing.
 - Delivery reliability and recovery verification.
 
-### Proposed Sprint 3 — Operational State and Persistence Foundation
+### Sprint 3 — Public Repository Preparation
 
-Candidate development areas:
+Completed development activities:
 
+- Public repository preparation and publication.
+- Repository security and licensing review.
+- Third-party notices and attribution.
+- Current and target C4 architecture models.
+- Architecture visualization and documentation verification.
+- Development backlog consolidation.
+
+The public repository was published on December 13, 2026.
+The functional release baseline remains v0.4.0.
+
+See the [Sprint 3 Retrospective](sprint-03-retrospective.md).
+
+### Sprint 4 — Operational State and Persistence Foundation
+
+Planned development areas:
+
+- Lightweight continuous integration foundation.
 - PostgreSQL and PostGIS infrastructure.
 - Database ownership and access boundaries.
 - Database schema and migration management.
@@ -282,7 +299,17 @@ Candidate development areas:
 - Event ordering and stale telemetry handling.
 - Database-backed integration testing.
 
-The final Sprint 3 scope and acceptance criteria shall be established during sprint planning.
+The Sprint 4 scope, implementation order and acceptance
+criteria are defined in the [Sprint 4 Plan](sprint-04-plan.md).
+
+The proposed release milestone is v0.5.0, subject to
+successful sprint acceptance.
+
+Development shall proceed through small, focused pull
+requests with risk-based verification.
+
+The target for additional recurring service costs is
+EUR 0/month.
 
 ### Future Development — Operational API
 
@@ -312,6 +339,8 @@ The roadmap represents a preliminary architectural development sequence rather t
 - [Architecture Decision Records](../adr/README.md)
 - [ADR-0007 — At-Least-Once Delivery and Idempotent Processing](../adr/decisions/0007-at-least-once-delivery.md)
 - [Sprint 2 Completion Report](sprint-02-completion-report.md)
+- [Sprint 3 Retrospective](sprint-03-retrospective.md)
+- [Sprint 4 Plan](sprint-04-plan.md)
 - [Sprint 2 Code Review Verification](../verification/sprint-02-code-review-verification.md)
 - [Project Copyright and Usage Notice](../../LICENSE.md)
 - [Third-Party Notices](../../THIRD-PARTY-NOTICES.md)
