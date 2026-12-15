@@ -101,7 +101,7 @@ No fixed duration or effort estimate is established.
 
 - Database ownership and access boundaries are documented.
 - Service responsibilities are clearly defined.
-- ADR-0006 is reviewed and updated where necessary.
+- ADR-0006 is created, reviewed and accepted.
 - Transactional processing requirements are considered.
 - Architecture decisions guide subsequent implementation.
 
