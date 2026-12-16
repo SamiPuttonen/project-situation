@@ -115,6 +115,69 @@ durable consumers and event delivery semantics.
 - [Messaging Architecture](messaging-architecture.md)
 - [Messaging Infrastructure Verification Report](../verification/messaging-infrastructure-verification.md)
 
+## Operational Database Architecture
+
+The accepted database architecture is defined in
+[ADR-0006: Define Database Ownership and Access Boundaries](../adr/decisions/0006-database-ownership.md).
+
+### Database Ownership
+
+Project SITUATION shall use one shared PostgreSQL/PostGIS
+operational database per environment, with explicit logical
+data ownership and service-specific access boundaries.
+
+The shared database does not imply shared write ownership.
+
+| Data responsibility | Owning service | Other service access |
+|---|---|---|
+| Mobile unit operational state | Telemetry Processing Service | Authorized read |
+| Historical telemetry | Telemetry Processing Service | Authorized read |
+| Processed event identifiers | Telemetry Processing Service | No access |
+| Generated alerts | Telemetry Processing Service | Authorized read |
+| Alert acknowledgements | Situation API Service | No default access |
+
+These responsibilities describe the target architecture.
+Historical telemetry, alerts and the Situation API Service
+are subject to subsequent implementation work packages.
+
+### Access Control
+
+- Dedicated database identities for application services.
+- Explicit least-privilege permissions.
+- No direct modification of data owned by another service.
+- Controlled cross-service read interfaces.
+- Separate runtime, migration and administration privileges.
+- Restricted default and inherited database privileges.
+- No direct database access from operator clients or simulators.
+- Isolated development and integration test databases.
+
+### Transactional Consistency
+
+Database transactions shall support atomic persistence of
+processed event identifiers and associated business state
+changes, in accordance with
+[ADR-0007](../adr/decisions/0007-at-least-once-delivery.md).
+
+Successful message acknowledgement shall follow successful
+transaction completion.
+
+Persistent telemetry processing shall not be enabled for
+operational use until transactional idempotency and stale
+event protection have been implemented and verified.
+
+### Implementation Status
+
+The database architecture decision is accepted.
+
+The Operational Database remains a planned component
+until its infrastructure and persistence capabilities
+have been implemented and verified.
+
+Physical schemas, tables, indexes, database roles,
+migration tooling and SQL grants are defined in
+subsequent implementation work packages.
+
+
 ## Current Implementation Status
 
 The current implementation diagram distinguishes the implemented

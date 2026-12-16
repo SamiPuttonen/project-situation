@@ -7,12 +7,12 @@
 | Project | Project SITUATION |
 | Version | 0.4.0 |
 | Created | 2026-12-08 |
-| Last updated | 2026-12-15 |
+| Last updated | 2026-12-16 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
 | Total backlog items | 62 |
-| Open items | 61 |
-| Completed items | 1 |
+| Open items | 60 |
+| Completed items | 2 |
 
 ## 2. Purpose
 
@@ -97,6 +97,19 @@ TD-009 shall distinguish project release versions from component versions and ev
 
 TD-010 is Completed. Commit `b2a2d713c419bb4915b62b717f08c6706f175a88` configures the OpenStreetMap tile service, application identification and attribution. Manual desktop client verification on December 11, 2026 confirmed removal of the API key watermark, visible attribution, working attribution link and basic map and simulation behavior. Runtime tile policy compliance remains open under VER-015.
 
+TD-005 remains Open. The initial Maven CI foundation was
+implemented through [S4-01 / GitHub Issue #5](https://github.com/SamiPuttonen/project-situation/issues/5)
+and [Pull Request #6](https://github.com/SamiPuttonen/project-situation/pull/6).
+
+The GitHub Actions workflow builds and verifies all three Maven
+modules, including NATS integration tests and existing JaCoCo
+quality gates. The successful main-branch CI run on December 15,
+2026 verified 341 automated tests. Intentional test failure
+verification confirmed that the workflow rejects failing tests.
+
+Additional CI and quality gate capabilities remain open under
+TD-005.
+
 TD-013 shall introduce a pinned OWASP Dependency-Check plugin version across all three Maven modules, covering direct and transitive dependencies. CI/CD shall retain machine-readable and human-readable reports, support a configurable CVSS threshold, reviewed and documented suppressions, cached vulnerability data updates, secure NVD API key handling if needed, scheduled scans and verification of the failing quality gate. The threshold remains to be decided. This extends TD-005.
 
 TD-014 shall evaluate a shared Maven parent, dependencyManagement and pluginManagement while preserving compatibility with Spring Boot dependency management.
@@ -115,7 +128,7 @@ TD-019 shall evaluate and introduce an automated documentation preparation proce
 
 | ID | Description | Priority |
 |---|---|---|
-| ARCH-001 | Database ownership and access boundaries — ADR-0006 | High |
+| ARCH-001 | Database ownership and access boundaries — [ADR-0006](../adr/decisions/0006-database-ownership.md) — **Completed** | High |
 | ARCH-002 | Transactional idempotency | High |
 | ARCH-003 | Transactional outbox evaluation | High |
 | ARCH-004 | Permanent failure and quarantine strategy | High |
@@ -129,6 +142,24 @@ TD-019 shall evaluate and introduce an automated documentation preparation proce
 | ARCH-012 | Complete Qt and C4 architecture decisions — ADR-0004 and ADR-0010 | Medium |
 | ARCH-013 | Offline-capable map architecture — ADR-0011 | Medium |
 | ARCH-014 | Establish Qt binary distribution license compliance strategy | Medium |
+
+ARCH-001 is Completed. [ADR-0006](../adr/decisions/0006-database-ownership.md)
+was reviewed and accepted on December 16, 2026 as part of
+[S4-02 / GitHub Issue #7](https://github.com/SamiPuttonen/project-situation/issues/7).
+
+The decision establishes shared PostgreSQL/PostGIS infrastructure,
+explicit logical data ownership, service-specific access boundaries,
+least-privilege database identities and separate migration privileges.
+
+Verification confirmed 32 valid local documentation links,
+successful import of six accepted ADRs, correct rendering of the
+database ownership and access matrices, and 110 Structurizr
+inspections with zero errors, warnings, information or ignored
+findings using Structurizr v2026.10.26.
+
+Physical database infrastructure, schema migrations, persistence,
+transactional idempotency and event ordering remain separate
+implementation activities.
 
 Persistent idempotency shall follow the transactional processing principles defined in ADR-0007.
 
@@ -221,10 +252,10 @@ VER-015 has a proposed Medium priority and shall verify actual tile request dest
 | Category | Total items | Open | Completed |
 |---|---:|---:|---:|
 | Technical debt | 19 | 18 | 1 |
-| Architecture development | 14 | 14 | 0 |
+| Architecture development | 14 | 13 | 1 |
 | Functional development | 14 | 14 | 0 |
 | Future verification | 15 | 15 | 0 |
-| **Total** | **62** | **61** | **1** |
+| **Total** | **62** | **60** | **2** |
 
 The initial backlog contained 48 identified development and verification activities. Four additional items were introduced following the Sprint 2 AI-assisted code review. Nine additional items were introduced during public repository preparation, and TD-010 was completed. One further item was introduced during architecture visualization and documentation integration verification.
 
