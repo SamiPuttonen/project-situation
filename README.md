@@ -109,6 +109,30 @@ Implemented capabilities include:
 - Infrastructure bootstrap scripts.
 - Isolated integration test environments.
 
+### PostgreSQL and PostGIS Infrastructure
+
+**Status: Infrastructure implemented and verified**
+
+The local operational database foundation provides:
+
+- PostgreSQL 18.7 and PostGIS 3.7.0.
+- Optional Docker Compose database profile.
+- Version- and digest-pinned container image.
+- Persistent database storage.
+- Local SCRAM-SHA-256 password authentication.
+- Geographic data processing capabilities.
+- Automated, isolated infrastructure verification.
+- Independent NATS operation without database credentials.
+
+Database connectivity, spatial functionality and data
+persistence across container recreation have been verified.
+
+Application schemas, migrations, service-specific database
+roles and persistent telemetry processing remain planned.
+
+See [Infrastructure Documentation](infrastructure/README.md)
+for configuration, startup and verification instructions.
+
 ### Shared Event Contracts
 
 **Status: Implemented and verified**
@@ -321,11 +345,11 @@ The complete review process, including unsuccessful intermediate results, correc
 | Java build system | Apache Maven | Implemented |
 | Automated testing | JUnit, Mockito, Maven Failsafe | Implemented |
 | Code coverage | JaCoCo | Implemented |
-| Database | PostgreSQL, PostGIS | Planned |
+| Database | PostgreSQL 18.7, PostGIS 3.7.0 | Infrastructure implemented and verified |
 | Infrastructure | Docker, Docker Compose | Implemented |
 | Architecture | C4 Model, ADRs | In use |
 | Monitoring | Spring Boot Actuator | Initial implementation |
-| CI/CD | GitHub Actions | Planned |
+| CI/CD | GitHub Actions | Initial Maven CI implemented |
 
 ## Repository Structure
 
@@ -508,8 +532,8 @@ pipeline with persistent operational state.
 
 Potential development objectives include:
 
-- PostgreSQL and PostGIS infrastructure.
-- Database ownership and access boundaries.
+- PostgreSQL and PostGIS infrastructure (completed).
+- Database ownership and access boundaries (completed).
 - Operational state data model.
 - Transactional event processing.
 - Persistent event identifier tracking.

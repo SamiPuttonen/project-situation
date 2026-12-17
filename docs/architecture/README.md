@@ -169,9 +169,27 @@ event protection have been implemented and verified.
 
 The database architecture decision is accepted.
 
-The Operational Database remains a planned component
-until its infrastructure and persistence capabilities
-have been implemented and verified.
+The PostgreSQL/PostGIS infrastructure is implemented
+and verified for local development.
+
+PostgreSQL 18.7 and PostGIS 3.7.0 are available through
+the optional Docker Compose database profile.
+
+Authenticated connectivity, spatial functionality and
+data persistence across container recreation have been
+verified independently of the application services.
+
+The database is not yet connected to the Telemetry
+Processing Service. Application-level operational state
+persistence remains planned.
+
+The current implementation diagram continues to represent
+the integrated application architecture. The standalone
+database infrastructure is documented separately until
+application integration is implemented.
+
+See [Infrastructure Documentation](../../infrastructure/README.md)
+for configuration, lifecycle management and verification.
 
 Physical schemas, tables, indexes, database roles,
 migration tooling and SQL grants are defined in
@@ -216,7 +234,7 @@ of the architectural elements is as follows:
 | Situation API Service | Planned |
 | Telemetry Processing Service | Messaging foundation implemented |
 | Event Broker | Implemented and verified |
-| Operational Database | Planned |
+| Operational Database | Infrastructure implemented and verified; application integration planned |
 | Mobile Unit Simulator | Position telemetry implemented and verified |
 | Sensor Simulator | Planned |
 

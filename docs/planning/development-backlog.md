@@ -7,12 +7,12 @@
 | Project | Project SITUATION |
 | Version | 0.4.0 |
 | Created | 2026-12-08 |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-17 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
 | Total backlog items | 62 |
-| Open items | 60 |
-| Completed items | 2 |
+| Open items | 59 |
+| Completed items | 3 |
 
 ## 2. Purpose
 
@@ -175,7 +175,7 @@ ARCH-014 shall assess applicable Qt binary distribution obligations before distr
 
 | ID | Description |
 |---|---|
-| FEAT-001 | PostgreSQL and PostGIS infrastructure |
+| FEAT-001 | PostgreSQL and PostGIS infrastructure - **Completed** |
 | FEAT-002 | Persistent mobile unit operational state |
 | FEAT-003 | Mobile unit status and battery telemetry |
 | FEAT-004 | Sensor Simulator |
@@ -193,6 +193,40 @@ ARCH-014 shall assess applicable Qt binary distribution obligations before distr
 Functional development priorities shall be determined during sprint planning based on architectural dependencies and MVP requirements.
 
 FEAT-014 has a proposed Low priority and shall evaluate mouse and trackpad zoom behavior and explicit zoom-in and zoom-out controls.
+
+FEAT-001 is Completed through Sprint 4 work package
+S4-03 ([GitHub Issue #9](https://github.com/SamiPuttonen/project-situation/issues/9)).
+
+The local database infrastructure provides PostgreSQL 18.7
+and PostGIS 3.7.0 through an optional Docker Compose profile,
+a version- and digest-pinned container image, persistent
+storage and SCRAM-SHA-256 password authentication.
+
+Infrastructure verification on December 17, 2026 confirmed:
+
+- Reproducible database initialization and startup.
+- Authenticated SQL connectivity and invalid password rejection.
+- Missing password rejection for new and initialized databases.
+- PostGIS spatial functionality.
+- Relational and geographic data persistence across
+  container removal and recreation.
+- Preservation of the existing development infrastructure.
+- Independent NATS startup without database credentials.
+- Complete cleanup of isolated verification resources.
+
+The final automated database infrastructure regression
+verification completed successfully in 19 seconds.
+
+Configuration, credential handling, lifecycle management,
+verification instructions and verification boundaries are
+documented in the
+[Infrastructure Documentation](../../infrastructure/README.md).
+
+Application schemas, migrations, service-specific database
+roles, persistent telemetry processing, transactional
+idempotency and stale event protection remain outside
+the completed FEAT-001 scope.
+
 
 ## 7. Future Verification
 

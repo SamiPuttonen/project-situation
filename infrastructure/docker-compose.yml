@@ -22,8 +22,65 @@ services:
     networks:
       - situation-network
 
+  postgresql:
+    image: postgis/postgis:18-3.7@sha256:7ef5be7f9886f2e5d47862ab9beb1f69e773e72d0148efaf77354784ed532142
+    container_name: situation-postgresql
+
+    profiles:
+      - database
+
+    environment:
+      POSTGRES_DB: situation
+      POSTGRES_USER: situation_admin
+      POSTGRES_PASSWORD: "${SITUATION_DB_PASSWORD:-}"
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --auth-host=scram-sha-256"
+      TZ: UTC
+
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if [ -z "$$POSTGRES_PASSWORD" ]; then
+          echo "ERROR: SITUATION_DB_PASSWORD must be configured." >&2
+          exit 1
+        fi
+        exec docker-entrypoint.sh "$$@"
+      - --
+
+    command:
+      - postgres
+      - -c
+      - timezone=UTC
+      - -c
+      - password_encryption=scram-sha-256
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgresql-data:/var/lib/postgresql
+
+    restart: unless-stopped
+
+    mem_limit: 1g
+    cpus: 2.0
+    shm_size: 128m
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+    networks:
+      - situation-network
+
 volumes:
   nats-data:
+  postgresql-data:
 
 networks:
   situation-network:

@@ -2,8 +2,8 @@
 
 | Document information | Value |
 |---|---|
-| Version | 1.1.0 |
-| Date | 2026-12-12 |
+| Version | 1.2.0 |
+| Date | 2026-12-17 |
 | Project release baseline | v0.4.0 |
 | Status | Source publication license review completed |
 | Maintainer | Sami Puttonen |
@@ -222,7 +222,7 @@ Their respective licenses and usage terms remain applicable.
 - License Maven Plugin: https://www.mojohaus.org/license-maven-plugin/
 - Protobuf Maven Plugin: https://github.com/xolstice/protobuf-maven-plugin
 
-## 6. Messaging Infrastructure
+## 6. Infrastructure Components
 
 ### 6.1 NATS Server
 
@@ -258,6 +258,73 @@ Project SITUATION does not distribute Docker installation packages or third-part
 - NATS documentation: https://docs.nats.io/
 - Docker Official Image for NATS: https://hub.docker.com/_/nats
 - Docker licensing: https://docs.docker.com/subscription/
+
+### 6.4 PostgreSQL and PostGIS
+
+Project SITUATION uses PostgreSQL and PostGIS as the
+local operational database infrastructure.
+
+| Component | Version | License |
+|---|---|---|
+| PostgreSQL | 18.7 | PostgreSQL License |
+| PostGIS | 3.7.0 | GPL-2.0-or-later (general project license) |
+| Docker PostGIS build materials | 18-3.7 | MIT |
+
+The selected container image is identified by the following
+version tag and immutable repository digest:
+
+`postgis/postgis:18-3.7@sha256:7ef5be7f9886f2e5d47862ab9beb1f69e773e72d0148efaf77354784ed532142`
+
+The PostgreSQL License permits commercial and proprietary
+software usage, subject to its applicable license terms.
+
+PostGIS is generally licensed under the GNU General Public
+License, version 2 or later. Individual source files and
+additional components may have different applicable licenses.
+
+According to the upstream PostGIS licensing FAQ, ordinary
+database usage does not require applications accessing
+PostGIS to adopt the GPL.
+
+The MIT license of the Docker PostGIS build materials does
+not replace the licenses of PostgreSQL, PostGIS or other
+components included in the container image.
+
+### 6.5 Database Infrastructure Usage and Distribution
+
+The PostgreSQL/PostGIS container image is retrieved
+separately from the upstream distribution.
+
+Project SITUATION does not modify or redistribute
+the PostgreSQL or PostGIS software or container image.
+
+The project repository contains original Docker Compose
+configuration, credential templates, infrastructure
+verification scripts and related documentation.
+
+The current usage and source publication model does not
+introduce an identified requirement to change the license
+of original Project SITUATION materials.
+
+The database infrastructure license review was performed
+on December 17, 2026, using upstream project licensing
+documentation and repository license files.
+
+This review does not constitute a complete component-level
+license audit of the selected container image.
+
+A separate distribution compliance assessment is required
+before redistributing database binaries, modified database
+software or container images containing these components.
+
+### 6.6 Database Infrastructure References
+
+- PostgreSQL License: https://www.postgresql.org/about/licence/
+- PostGIS license information: https://github.com/postgis/postgis/blob/master/LICENSE.TXT
+- PostGIS licensing FAQ: https://www.postgis.net/documentation/faq/gpl-license/
+- Docker PostGIS: https://github.com/postgis/docker-postgis
+- Docker PostGIS license: https://github.com/postgis/docker-postgis/blob/master/LICENSE
+- Docker PostGIS image: https://hub.docker.com/r/postgis/postgis
 
 ## 7. OpenStreetMap
 
@@ -455,6 +522,8 @@ The initial third-party review has the following limitations:
 - Exact Logback version-specific license texts have not been independently verified in full.
 - The complete Qt framework and plugin source tree has not undergone a file-level license audit.
 - The NATS container image has not undergone a complete embedded component license audit.
+- The PostgreSQL/PostGIS container image has not undergone a complete embedded component license audit.
+- Database infrastructure licensing was reviewed at the upstream project level, not against every version-specific source file.
 - Runtime OpenStreetMap HTTP headers, caching, and prefetching behavior remain unverified.
 - Automated software composition analysis and license compliance gates are not yet integrated into CI/CD.
 - Dependency security and vulnerability assessments are separate from license assessments.
@@ -491,6 +560,7 @@ The following references provide access to commonly encountered license texts an
 - GNU LGPL version 2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 - GNU LGPL version 3: https://www.gnu.org/licenses/lgpl-3.0.html
 - GNU GPL version 2: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+- PostgreSQL License: https://www.postgresql.org/about/licence/
 - GNU Classpath Exception: https://www.gnu.org/software/classpath/license.html
 - CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 - Open Data Commons ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
