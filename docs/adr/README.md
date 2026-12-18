@@ -21,6 +21,7 @@ ADRs capture the context, considered alternatives, rationale, and consequences o
 | ADR-0009 | Use REST and WebSocket for Client Communication | Planned |
 | ADR-0010 | Adopt C4 and Structurizr DSL for Architecture Documentation | Planned |
 | ADR-0011 | Ensure Offline-Capable Map Visualization | Planned |
+| ADR-0012 | [Adopt Flyway for Database Schema Migrations](decisions/0012-flyway-database-migrations.md) | Accepted |
 
 
 ## ADR Status Definitions
