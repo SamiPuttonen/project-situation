@@ -196,6 +196,121 @@ migration tooling and SQL grants are defined in
 subsequent implementation work packages.
 
 
+### Implemented Operational Schema
+
+The initial operational database schema was implemented
+on 18 December 2026 using Flyway versioned SQL migrations.
+
+The database migration approach is defined in
+[ADR-0012](../adr/decisions/0012-flyway-database-migrations.md).
+
+The implementation establishes the persistence foundation
+for mobile unit position telemetry and processed event
+identifiers.
+
+#### Database Schemas
+
+| Schema | Responsibility |
+|---|---|
+| `telemetry` | Telemetry Processing Service operational data |
+| `migration` | Flyway migration history |
+| `public` | Existing PostGIS extension objects |
+| `topology` | Existing PostGIS topology extension objects |
+
+#### Operational Tables
+
+| Table | Responsibility |
+|---|---|
+| `telemetry.mobile_unit_state` | Latest accepted mobile unit position |
+| `telemetry.processed_events` | Processed event identifiers and metadata |
+| `migration.flyway_schema_history` | Applied database migration history |
+
+The processed events table is not a historical telemetry
+repository. Its purpose is to support future transactional
+duplicate event protection.
+
+No foreign key is established between the latest position
+event identifier and the processed events table. This avoids
+coupling operational state to future processed event
+retention policies.
+
+#### Spatial Representation
+
+Mobile unit positions are represented using
+`geometry(Point,4326)` with WGS84 coordinates.
+
+Longitude is stored as the X coordinate and latitude
+as the Y coordinate.
+
+Altitude is stored separately as an optional value.
+
+A GiST index supports spatial queries against mobile unit
+positions.
+
+Database constraints reject invalid coordinate ranges,
+empty geometries and non-finite altitude values.
+
+#### Temporal Representation
+
+Event occurrence timestamps are stored as separate
+seconds and nanoseconds fields.
+
+This representation preserves Protocol Buffers timestamp
+precision without rounding event occurrence timestamps
+to PostgreSQL microsecond precision.
+
+Future event ordering comparisons shall use the seconds
+and nanoseconds fields together.
+
+Database-generated audit timestamps use `TIMESTAMPTZ`.
+
+The latest position event identifier and occurrence
+timestamp are position-specific, allowing future
+operational state domains to evolve independently.
+
+#### Implemented Access Boundaries
+
+| Operation | Admin | Migrator | Telemetry runtime |
+|---|---|---|---|
+| Administrative bootstrap | Yes | No | No |
+| Application schema migration | Administrative access | Yes | No |
+| Read mobile unit state | Yes | Yes | Yes |
+| Insert mobile unit state | Yes | Yes | Yes |
+| Update mobile unit state | Yes | Yes | Yes |
+| Delete mobile unit state | Yes | Yes | No |
+| Read processed events | Yes | Yes | Yes |
+| Insert processed events | Yes | Yes | Yes |
+| Update or delete processed events | Yes | Yes | No |
+| Access migration history | Yes | Yes | No |
+| Application schema modification | Yes | Yes | No |
+
+Administrative and migration privileges are not intended
+for normal application runtime operations.
+
+The future Situation API Service database role has not
+yet been created.
+
+#### Migration and Verification Status
+
+The initial schema migration, V1, has been successfully
+applied to the existing local development database.
+
+Automated isolated verification covers bootstrap,
+migration lifecycle, schema integrity, runtime access
+control, spatial and temporal correctness, and
+persistence across database container recreation.
+
+The existing PostgreSQL and NATS development containers
+were preserved during verification and schema deployment.
+
+The Telemetry Processing Service does not yet read from
+or write to the operational database.
+
+Application-level persistence, transactional idempotency
+and stale event protection remain subsequent implementation
+steps. The current implementation architecture diagrams
+therefore remain unchanged.
+
 ## Current Implementation Status
 
 The current implementation diagram distinguishes the implemented

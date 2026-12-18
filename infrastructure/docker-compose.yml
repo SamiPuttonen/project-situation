@@ -78,6 +78,51 @@ services:
     networks:
       - situation-network
 
+  flyway:
+    image: redgate/flyway:13.15.0@sha256:37b590d7315f27bc12899ce2ff5f60a118162277ae61194f888b22c6e5928cce
+
+    profiles:
+      - migration
+
+    user: "10001:10001"
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      HOME: /tmp
+      FLYWAY_URL: "jdbc:postgresql://postgresql:5432/situation"
+      FLYWAY_USER: situation_migrator
+      FLYWAY_PASSWORD: "${SITUATION_DB_MIGRATOR_PASSWORD:-}"
+      FLYWAY_LOCATIONS: "filesystem:/flyway/sql"
+      FLYWAY_DEFAULT_SCHEMA: migration
+      FLYWAY_SCHEMAS: "migration,telemetry"
+      FLYWAY_CREATE_SCHEMAS: "false"
+      FLYWAY_CLEAN_DISABLED: "true"
+      FLYWAY_BASELINE_ON_MIGRATE: "false"
+      FLYWAY_VALIDATE_ON_MIGRATE: "true"
+
+    command:
+      - migrate
+
+    volumes:
+      - ./postgresql/migrations:/flyway/sql:ro
+
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+    restart: "no"
+
+    mem_limit: 1g
+    cpus: 2.0
+
+    networks:
+      - situation-network
+
 volumes:
   nats-data:
   postgresql-data:

@@ -132,8 +132,17 @@ fi
 chmod 600 infrastructure/.env
 ~~~
 
-Configure a strong, unique password for
-`SITUATION_DB_PASSWORD` in `infrastructure/.env`.
+Configure a randomly generated 64-character lowercase
+hexadecimal password for `SITUATION_DB_PASSWORD` in
+`infrastructure/.env`.
+
+For database bootstrap and schema migrations, configure
+the two additional application role credentials as
+described in the
+[Database Credentials](#database-credentials) section.
+
+Preserve the existing administrative password when
+adding credentials to an initialized environment.
 
 The actual environment file is excluded from version control.
 Only the credential template is maintained in the repository.
@@ -149,6 +158,8 @@ existing database password.
 ### PostgreSQL Only
 
 ~~~bash
+unset SITUATION_DB_PASSWORD
+
 docker compose --env-file infrastructure/.env \
   -f infrastructure/docker-compose.yml \
   --profile database up -d --no-deps \
@@ -158,6 +169,8 @@ docker compose --env-file infrastructure/.env \
 ### Complete Local Infrastructure
 
 ~~~bash
+unset SITUATION_DB_PASSWORD
+
 docker compose --env-file infrastructure/.env \
   -f infrastructure/docker-compose.yml \
   --profile database up -d
@@ -507,6 +520,260 @@ in approximately 6 seconds.
 These are individual local resource observations,
 not performance benchmarks or production capacity estimates.
 Docker Desktop virtual machine overhead is excluded.
+
+## Database Bootstrap and Schema Migrations
+
+Database schema management follows
+[ADR-0012](../docs/adr/decisions/0012-flyway-database-migrations.md)
+and the database ownership principles defined in
+[ADR-0006](../docs/adr/decisions/0006-database-ownership.md).
+
+Flyway Community Edition 13.15.0 is executed as an
+on-demand Docker Compose service using the `migration`
+profile.
+
+The container image is pinned to an explicit version
+and immutable repository digest.
+
+### Database Credentials
+
+The local `infrastructure/.env` file contains three
+independent database credentials:
+
+| Variable | Database role |
+|---|---|
+| `SITUATION_DB_PASSWORD` | `situation_admin` |
+| `SITUATION_DB_MIGRATOR_PASSWORD` | `situation_migrator` |
+| `SITUATION_DB_TELEMETRY_PASSWORD` | `situation_telemetry` |
+
+The credential file must:
+
+- Be a regular file, not a symbolic link.
+- Have file permissions `0600`.
+- Contain each required variable exactly once.
+- Use distinct, randomly generated passwords.
+- Use 64 lowercase hexadecimal characters per password.
+- Remain outside version control.
+
+The tracked `.env.example` file documents the required
+variables without containing actual credentials.
+
+For a new environment, copy the example file to `.env`
+and configure all three credentials.
+
+A suitable password can be generated using Python's
+`secrets.token_hex(32)` function.
+
+Do not overwrite an existing administrative password.
+Changing the environment file does not rotate passwords
+stored in an existing PostgreSQL database.
+
+Passwords and SCRAM verifiers must not be included in
+repository files, issue descriptions or diagnostic output.
+
+Access to the local Docker daemon must also be restricted,
+as container configuration and environment variables may
+contain sensitive information.
+
+### Database Startup
+
+Run the following commands from the repository root.
+
+After configuring `infrastructure/.env`, start PostgreSQL:
+
+```bash
+unset SITUATION_DB_PASSWORD
+
+docker compose \
+    --env-file infrastructure/.env \
+    -f infrastructure/docker-compose.yml \
+    --profile database \
+    up -d --no-deps --wait --wait-timeout 120 postgresql
+```
+
+The normal NATS-only startup remains independent of
+database bootstrap and migration execution.
+
+### Bootstrap Database Roles and Schemas
+
+```bash
+./infrastructure/postgresql/scripts/bootstrap.sh
+```
+
+Bootstrap establishes:
+
+- Dedicated migration and telemetry runtime roles.
+- The `telemetry` and `migration` schemas.
+- Database and schema access boundaries.
+- Restricted default privileges.
+- Explicit role-specific search paths.
+
+Application role credentials are converted to SCRAM-SHA-256
+verifiers before role creation.
+
+Bootstrap supports both new databases and existing database
+volumes. Repeated execution preserves existing passwords.
+
+Both application role credentials are authenticated after
+the bootstrap SQL transaction commits.
+
+If authentication fails, investigate the configured
+credentials before continuing. Previously committed
+bootstrap changes are not automatically rolled back.
+
+### Apply Database Migrations
+
+```bash
+./infrastructure/postgresql/scripts/migrate.sh migrate
+```
+
+The migration runner requires a healthy development
+PostgreSQL container and valid credential configuration.
+
+Flyway executes using the dedicated migration role,
+not the administrative or telemetry runtime role.
+
+The migration container runs as a non-root user,
+with Linux capabilities dropped, privilege escalation
+disabled and migration files mounted read-only.
+
+The container is removed after execution.
+
+No continuously running Flyway service is required.
+
+### Validate Database Migrations
+
+```bash
+./infrastructure/postgresql/scripts/migrate.sh validate
+```
+
+Validation detects unexpected changes to applied
+migration files, including checksum mismatches.
+
+### Inspect Migration Status
+
+```bash
+./infrastructure/postgresql/scripts/migrate.sh info
+```
+
+The initial migration is:
+
+`postgresql/migrations/V1__initial_operational_schema.sql`
+
+After successful deployment, the database contains:
+
+| Database object | Owner |
+|---|---|
+| `telemetry.mobile_unit_state` | `situation_migrator` |
+| `telemetry.processed_events` | `situation_migrator` |
+| `migration.flyway_schema_history` | `situation_migrator` |
+
+A repeated `migrate` operation reports that the schema
+is up to date when no new migrations are available.
+
+Flyway may display a sign-in notification. Authentication
+with a Redgate account was not required for the Community
+Edition operations verified in this implementation.
+
+### Migration Safety
+
+Applied migration files must not be modified.
+
+Introduce subsequent schema changes through new
+versioned SQL migration files.
+
+The standard migration runner only accepts `migrate`,
+`validate` and `info`.
+
+Flyway clean is disabled. The runner also rejects
+`repair`, `baseline` and `undo`.
+
+Automatic schema creation and baseline-on-migrate
+are disabled.
+
+Do not bypass migration safety controls to resolve
+validation failures without investigating their cause.
+
+### Automated Migration Verification
+
+Run the complete isolated verification suite:
+
+```bash
+./infrastructure/postgresql/scripts/verify-migrations.sh
+```
+
+The verification suite requires Docker, Bash and Python 3.
+
+It creates temporary PostgreSQL infrastructure with
+independent credentials, an internal Docker network,
+a dedicated volume and no published database ports.
+
+The suite covers:
+
+| Group | Verification scope |
+|---|---|
+| MV-01 | Bootstrap, credentials and database privileges |
+| MV-02 | Migration lifecycle and checksum validation |
+| MV-03 | Schema ownership and data integrity |
+| MV-04 | Runtime access control |
+| MV-05 | Spatial and temporal correctness |
+| MV-06 | Persistence and infrastructure isolation |
+
+The existing PostgreSQL infrastructure verification
+script remains available independently:
+
+```bash
+./infrastructure/postgresql/scripts/verify.sh
+```
+
+#### Reference Verification Results
+
+The complete migration verification was successfully
+executed on 18 December 2026.
+
+| Attribute | Result |
+|---|---|
+| PostgreSQL version | 18.7 |
+| PostGIS version | 3.7.0 |
+| Flyway version | 13.15.0 Community Edition |
+| Container platform | Linux / AMD64 |
+| Verification groups | 6 of 6 passed |
+| Negative integrity tests | 13 of 13 passed |
+| Denied runtime SQL operations | 10 of 10 passed |
+| Captured logs inspected | 16 |
+| Credential leakage in inspected logs | None detected |
+| Development container identities | Unchanged |
+| Temporary resource cleanup | Passed |
+| Total execution time | 49.468 seconds |
+
+The verification also confirmed that operational data,
+processed event records, migration history and database
+credentials survived database container recreation.
+
+The actual Compose-based migration runner was subsequently
+verified against the existing development database.
+
+Migration V1 was applied successfully. Validation and
+repeated migration execution succeeded without recreating
+the PostgreSQL or NATS development containers.
+
+The verification is currently executed locally and is not
+part of the existing Maven CI workflow.
+
+### Current Scope
+
+The database schema is available for subsequent
+Telemetry Processing Service integration.
+
+Application-level persistence, transactional idempotency
+and stale telemetry protection are not yet implemented.
+
+The database infrastructure and migration procedures are
+intended for local development and isolated verification.
+
+Production deployment, backup and recovery, credential
+rotation and comprehensive container security assessment
+remain separate work items.
 
 ## Security Considerations
 The current infrastructure configuration is intended exclusively for local development.

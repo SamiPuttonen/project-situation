@@ -7,7 +7,7 @@
 | Project | Project SITUATION |
 | Version | 0.4.0 |
 | Created | 2026-12-08 |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-18 |
 | Status | Active |
 | Baseline | Sprint 2 — Event Messaging Foundation |
 | Total backlog items | 62 |
@@ -287,9 +287,9 @@ VER-015 has a proposed Medium priority and shall verify actual tile request dest
 |---|---:|---:|---:|
 | Technical debt | 19 | 18 | 1 |
 | Architecture development | 14 | 13 | 1 |
-| Functional development | 14 | 14 | 0 |
+| Functional development | 14 | 13 | 1 |
 | Future verification | 15 | 15 | 0 |
-| **Total** | **62** | **60** | **2** |
+| **Total** | **62** | **59** | **3** |
 
 The initial backlog contained 48 identified development and verification activities. Four additional items were introduced following the Sprint 2 AI-assisted code review. Nine additional items were introduced during public repository preparation, and TD-010 was completed. One further item was introduced during architecture visualization and documentation integration verification.
 
@@ -375,6 +375,34 @@ requests with risk-based verification.
 
 The target for additional recurring service costs is
 EUR 0/month.
+
+#### Database Schema Progress
+
+**FEAT-002 - Persistent Mobile Unit Operational State**
+
+Status: Open (partially implemented)
+
+S4-04 implementation progress, 18 December 2026:
+
+- Flyway database migration architecture established
+  through [ADR-0012](../adr/decisions/0012-flyway-database-migrations.md).
+- Dedicated migration and telemetry runtime roles created.
+- Initial operational schema implemented as migration V1.
+- Spatial position representation and GiST index implemented.
+- Exact event timestamp precision preserved.
+- Processed event identifier storage established.
+- Database integrity and runtime access boundaries verified.
+- All six isolated migration verification groups passed.
+- Initial migration applied to the local development database.
+
+The remaining FEAT-002 implementation requires application-level
+integration with the Telemetry Processing Service.
+
+Transactional idempotency and stale event protection remain
+separate Sprint 4 work packages.
+
+The FEAT-002 backlog item remains open. This update does not
+change the backlog item count or priority.
 
 ### Future Development — Operational API
 

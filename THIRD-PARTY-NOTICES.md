@@ -2,8 +2,8 @@
 
 | Document information | Value |
 |---|---|
-| Version | 1.2.0 |
-| Date | 2026-12-17 |
+| Version | 1.3.0 |
+| Date | 2026-12-18 |
 | Project release baseline | v0.4.0 |
 | Status | Source publication license review completed |
 | Maintainer | Sami Puttonen |
@@ -325,6 +325,65 @@ software or container images containing these components.
 - Docker PostGIS: https://github.com/postgis/docker-postgis
 - Docker PostGIS license: https://github.com/postgis/docker-postgis/blob/master/LICENSE
 - Docker PostGIS image: https://hub.docker.com/r/postgis/postgis
+
+### 6.7 Flyway Database Migration Tool
+
+#### Component Identification
+
+| Attribute | Value |
+|---|---|
+| Component | Flyway by Redgate |
+| Version | 13.15.0 |
+| Edition | Community Edition |
+| Open-source core license | Apache License 2.0 |
+| Usage | Local database schema migration and verification |
+
+The migration container image is:
+
+```text
+redgate/flyway:13.15.0@sha256:37b590d7315f27bc12899ce2ff5f60a118162277ae61194f888b22c6e5928cce
+```
+
+#### License and Copyright
+
+The upstream Flyway open-source project is licensed
+under the Apache License, Version 2.0.
+
+Copyright (C) Red Gate Software Ltd 2010-2026.
+
+The open-source core license does not constitute a
+license classification of the complete container image.
+
+The image may contain additional components and
+dependencies governed by their respective licenses
+and applicable distribution terms.
+
+#### Usage and Distribution
+
+Project SITUATION references the upstream Flyway
+container image for local development and verification.
+
+The repository does not redistribute the container
+image or bundle Flyway binaries.
+
+The current implementation uses Community Edition
+migration functionality. No commercial Flyway features
+are required by the verified implementation.
+
+A comprehensive container dependency inventory,
+license audit and vulnerability assessment have not
+been performed as part of this implementation.
+
+#### References
+
+- [Flyway source repository](https://github.com/flyway/flyway)
+- [Flyway upstream license](https://github.com/flyway/flyway/blob/main/LICENSE.txt)
+- [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- [Flyway Community Edition](https://www.red-gate.com/products/flyway/community/)
+- [Flyway command documentation](https://documentation.red-gate.com/flyway/reference/commands)
+- [Flyway container image](https://hub.docker.com/r/redgate/flyway)
+
+License references reviewed on 18 December 2026.
 
 ## 7. OpenStreetMap
 
