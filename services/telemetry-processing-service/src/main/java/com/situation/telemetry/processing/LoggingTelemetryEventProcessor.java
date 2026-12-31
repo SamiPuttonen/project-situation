@@ -4,11 +4,18 @@ import com.situation.contracts.telemetry.v1.MobileUnitPositionEvent;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
 @Component
+@ConditionalOnProperty(
+        prefix = "situation.persistence",
+        name = "enabled",
+        havingValue = "false",
+        matchIfMissing = true
+)
 public final class LoggingTelemetryEventProcessor
         implements TelemetryEventProcessor {
 
